@@ -6,8 +6,6 @@ import emblem from '../assets/emblem.svg';
 import { apiUrl } from '../utils/api';
 import { prepareProductPhoto } from '../utils/productPhoto';
 import { normalizeProductFromDB } from '../utils/catalogProduct';
-import { formatStorePrice } from '../utils/price';
-
 const CATEGORIES = [
   { value: 'מזוזות', he: 'מזוזות', en: 'Mezuzahs' },
   { value: 'קמיעות', he: 'קמיעות', en: 'Amulets' },
@@ -408,7 +406,6 @@ const ProductsManagement = ({ language, refreshProducts }) => {
                   </td>
                   <td className="col-price">
                     <span className="price-value">${Number(product.price || 0).toLocaleString('en-US')}</span>
-                    <span className="price-site">{formatStorePrice(product.price, 'he')}</span>
                   </td>
                   <td className="col-stock">
                     <div className="stock-indicator">
@@ -558,7 +555,6 @@ const ProductModal = ({ product, onClose, onSaved, language }) => {
     }
   };
 
-  const pricePreview = Number(formData.price_usd);
   const invalid = (name) => fieldErrors[name] ? ' field-invalid' : '';
 
   return (
@@ -602,9 +598,7 @@ const ProductModal = ({ product, onClose, onSaved, language }) => {
               <span className="floating-label">{he ? 'מחיר בדולרים (USD)' : 'Price (USD)'}</span>
               <input name="price_usd" type="number" min="0" step="0.01" value={formData.price_usd} onChange={handleChange} className={`floating-input${invalid('price_usd')}`} required />
               <span className="price-preview">
-                {he
-                  ? `באתר: ${formatStorePrice(Number.isFinite(pricePreview) ? pricePreview : 0, 'he')}`
-                  : `On the site: ${formatStorePrice(Number.isFinite(pricePreview) ? pricePreview : 0, 'en')}`}
+                {he ? 'המחיר לא מוצג ללקוחות באתר.' : 'Customers do not see this price on the site.'}
               </span>
             </label>
             <label className="form-group">

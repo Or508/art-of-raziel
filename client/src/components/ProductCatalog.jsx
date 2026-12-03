@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import emblem from '../assets/emblem.svg';
-import { formatStorePrice } from '../utils/price';
 import { productInquiryUrl } from '../utils/whatsapp';
 
 const CHIPS = [
@@ -132,19 +131,20 @@ const ProductCard = ({ product, language, index = 0 }) => {
         <h3 className="product-name">{product.name}</h3>
         {product.description ? <p className="product-description">{product.description}</p> : null}
         <div className="product-meta">
-          <p className="product-price">{formatStorePrice(product.price, language)}</p>
           {stockBadge && (
             <p className={stockBadge.className} role="status">{stockBadge.text}</p>
           )}
         </div>
         <a
           className="pill pill-outline product-add"
-          href={productInquiryUrl(
-            { name: title, priceLabel: formatStorePrice(product.price, language) },
-            language,
-          )}
+          href={productInquiryUrl({ name: title }, language)}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={
+            he
+              ? `וואטסאפ לרזיאל על ${title}, נפתח בכרטיסייה חדשה`
+              : `WhatsApp Raziel about ${title}, opens in a new tab`
+          }
         >
           {he ? 'וואטסאפ לרזיאל' : 'WhatsApp Raziel'}
         </a>

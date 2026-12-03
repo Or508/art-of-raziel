@@ -35,7 +35,7 @@ export const legalPages = {
         {
           heading: 'עם מי המידע משותף',
           paragraphs: [
-            'רק עם שירותים שהאתר צריך כדי לפעול: שרת האחסון ומסד הנתונים, וכשאתם בוחרים בכך, וואטסאפ. חלק מהשירותים האלה פועלים מחוץ לישראל.',
+            'רק עם שירותים שהאתר צריך כדי לפעול: שרת האחסון ומסד הנתונים, וכשאתם בוחרים בכך, וואטסאפ.',
           ],
         },
         {
@@ -85,7 +85,7 @@ export const legalPages = {
         {
           heading: 'Who we share it with',
           paragraphs: [
-            'Only services the site needs to run: the hosting server and database, and WhatsApp when you choose to use it. Some of these services operate outside Israel.',
+            'Only services the site needs to run: the hosting server and database, and WhatsApp when you choose to use it.',
           ],
         },
         {
@@ -130,7 +130,7 @@ export const legalPages = {
         {
           heading: 'מחירים',
           paragraphs: [
-            'המחירים באתר נקבעים בדולר אמריקאי. המחיר בשקלים שמוצג בעברית הוא לפי שער משוער. המס, המשלוח והסכום הסופי נקבעים בשיחת הוואטסאפ, לא באתר.',
+            'המחירים לא מוצגים באתר, והמחיר נקבע מול רזיאל בוואטסאפ, בדולר.',
           ],
         },
         {
@@ -149,7 +149,7 @@ export const legalPages = {
           heading: 'ביטול והחזרות',
           paragraphs: [
             'ביטול לפני שהיצירה שולמה ונשלחה נעשה בהודעה בוואטסאפ.',
-            'אחרי קבלת היצירה, ביטול והחזרה לפי חוק הגנת הצרכן. יצירה שהוכנה במיוחד (למשל עם שם או נוסח אישי) אינה ניתנת להחזרה, אלא אם הגיעה פגומה. מי משלם על משלוח ההחזרה ומתי מוחזר הכסף נקבעים באותה שיחה.',
+            'אחרי קבלת היצירה, ביטול והחזרה לפי הדין החל. יצירה שהוכנה במיוחד (למשל עם שם או נוסח אישי) אינה ניתנת להחזרה, אלא אם הגיעה פגומה. מי משלם על משלוח ההחזרה ומתי מוחזר הכסף נקבעים באותה שיחה.',
           ],
         },
         {
@@ -179,7 +179,7 @@ export const legalPages = {
         {
           heading: 'Prices',
           paragraphs: [
-            'Prices on the site are set in US dollars. The shekel price shown in Hebrew uses an approximate rate. Tax, shipping, and the final amount are set in the WhatsApp conversation, not on the site.',
+            'Prices are not shown on the site. The price is set with Raziel on WhatsApp, in US dollars.',
           ],
         },
         {
@@ -198,7 +198,7 @@ export const legalPages = {
           heading: 'Cancellations and returns',
           paragraphs: [
             'A cancellation before a piece is paid and sent is a WhatsApp message.',
-            'After delivery, cancellation and returns follow consumer protection law. A piece made especially for you (for example with a personal name or text) cannot be returned unless it arrived damaged. Who pays return shipping, and when money is returned, is agreed in that conversation.',
+            'After delivery, cancellation and returns follow applicable law. A piece made especially for you (for example with a personal name or text) cannot be returned unless it arrived damaged. Who pays return shipping, and when money is returned, is agreed in that conversation.',
           ],
         },
         {
@@ -219,7 +219,7 @@ export const legalPages = {
         {
           heading: 'המחויבות שלנו',
           paragraphs: [
-            'אנחנו רוצים שכל אחד ואחת יוכלו לגלוש באתר ולהזמין בו, כולל אנשים עם מוגבלות. האתר נבנה בשאיפה לעמוד בתקן הישראלי 5568 ובהנחיות WCAG 2.1 ברמה AA.',
+            'אנחנו רוצים שכל אחד ואחת יוכלו לגלוש באתר ולפנות דרכו, כולל אנשים עם מוגבלות. האתר נבנה בשאיפה לעמוד בהנחיות WCAG 2.1 ברמה AA.',
           ],
         },
         {
@@ -249,7 +249,7 @@ export const legalPages = {
         {
           heading: 'Our commitment',
           paragraphs: [
-            'We want everyone, including people with disabilities, to be able to browse and order on this site. It is built to meet Israeli Standard 5568 and WCAG 2.1 level AA.',
+            'We want everyone, including people with disabilities, to be able to browse this site and reach out through it. It is built to meet WCAG 2.1 level AA.',
           ],
         },
         {
