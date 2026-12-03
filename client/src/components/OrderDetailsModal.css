@@ -48,7 +48,7 @@
   font-size: 2rem;
   background: linear-gradient(135deg, #F9E498 0%, #D4AF37 50%, #996515 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--ink);
   background-clip: text;
   margin: 0 0 10px 0;
 }
@@ -94,7 +94,7 @@
 .order-modal-close:hover {
   border-color: var(--gold-primary);
   background: rgba(212, 175, 55, 0.1);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 /* Content */
@@ -162,14 +162,14 @@
 }
 
 .info-value.link {
-  color: #00d4ff;
+  color: var(--gold);
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .info-value.link:hover {
   color: var(--gold-primary);
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  text-shadow: none;
 }
 
 /* Address Details */
@@ -189,7 +189,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #00d4ff;
+  color: var(--gold);
   text-decoration: none;
   margin-top: 10px;
   font-size: 0.9rem;
@@ -198,7 +198,7 @@
 
 .maps-link:hover {
   color: var(--gold-primary);
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  text-shadow: none;
 }
 
 /* Order Items Table */
@@ -334,38 +334,38 @@
 }
 
 .status-badge-large.paid {
-  background: rgba(0, 255, 0, 0.2);
-  color: #00ff00;
-  border: 2px solid rgba(0, 255, 0, 0.4);
-  box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+  background: rgba(143, 211, 168, 0.18);
+  color: #B6E7C8;
+  border: 2px solid rgba(143, 211, 168, 0.18);
+  box-shadow: none;
 }
 
 .status-badge-large.pending {
-  background: rgba(255, 255, 0, 0.2);
-  color: #ffff00;
-  border: 2px solid rgba(255, 255, 0, 0.4);
-  box-shadow: 0 0 15px rgba(255, 255, 0, 0.3);
+  background: rgba(243, 212, 148, 0.18);
+  color: #F3D894;
+  border: 2px solid rgba(243, 212, 148, 0.18);
+  box-shadow: none;
 }
 
 .status-badge-large.processing {
-  background: rgba(0, 212, 255, 0.2);
-  color: #00d4ff;
-  border: 2px solid rgba(0, 212, 255, 0.4);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  background: var(--line);
+  color: var(--gold);
+  border: 2px solid var(--line);
+  box-shadow: none;
 }
 
 .status-badge-large.shipped {
-  background: rgba(0, 212, 255, 0.2);
-  color: #00d4ff;
-  border: 2px solid rgba(0, 212, 255, 0.4);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  background: var(--line);
+  color: var(--gold);
+  border: 2px solid var(--line);
+  box-shadow: none;
 }
 
 .status-badge-large.delivered {
-  background: rgba(0, 255, 0, 0.2);
-  color: #00ff00;
-  border: 2px solid rgba(0, 255, 0, 0.4);
-  box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+  background: rgba(143, 211, 168, 0.18);
+  color: #B6E7C8;
+  border: 2px solid rgba(143, 211, 168, 0.18);
+  box-shadow: none;
 }
 
 .tracking-info {
@@ -443,11 +443,11 @@
   background: linear-gradient(135deg, #F9E498 0%, #D4AF37 50%, #996515 100%);
   color: #020202;
   border: 2px solid var(--gold-primary);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 .action-btn-primary:hover:not(:disabled) {
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -460,7 +460,7 @@
 .action-btn-secondary:hover {
   background: rgba(212, 175, 55, 0.2);
   border-color: var(--gold-primary);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 .action-btn-whatsapp {
@@ -472,7 +472,7 @@
 .action-btn-whatsapp:hover {
   background: rgba(37, 211, 102, 0.3);
   border-color: #25d366;
-  box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+  box-shadow: none;
 }
 
 .action-btn:disabled {
@@ -482,8 +482,8 @@
 
 /* AI Risk Analysis Section */
 .ai-risk-section {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: linear-gradient(135deg, var(--line) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border: 1px solid var(--line);
 }
 
 .ai-risk-analysis {
@@ -503,23 +503,23 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, rgba(2, 2, 2, 0.8) 100%);
-  border: 3px solid #00d4ff;
+  background: radial-gradient(circle, var(--line) 0%, rgba(2, 2, 2, 0.8) 100%);
+  border: 3px solid var(--gold);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  box-shadow: none;
   animation: riskPulse 3s ease-in-out infinite;
 }
 
 @keyframes riskPulse {
   0%, 100% {
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  box-shadow: none;
   }
   50% {
-    box-shadow: 0 0 50px rgba(0, 212, 255, 0.6);
+  box-shadow: none;
   }
 }
 
@@ -528,7 +528,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 2px solid rgba(0, 212, 255, 0.3);
+  border: 2px solid var(--line);
   animation: riskRotate 4s linear infinite;
 }
 
@@ -545,8 +545,8 @@
   font-family: 'Cinzel', serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #00d4ff;
-  text-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+  color: var(--gold);
+  text-shadow: none;
 }
 
 .risk-score-label {
@@ -568,8 +568,8 @@
 }
 
 .risk-level-badge .risk-icon.safe {
-  color: #00ff00;
-  filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.6));
+  color: #B6E7C8;
+  filter: drop-shadow(0 0 10px rgba(143, 211, 168, 0.18));
 }
 
 .risk-level-badge .risk-icon.warning {
@@ -588,7 +588,7 @@
 }
 
 .risk-level-badge .risk-icon.safe + .risk-level-text {
-  color: #00ff00;
+  color: #B6E7C8;
 }
 
 .risk-level-badge .risk-icon.warning + .risk-level-text {
@@ -660,3 +660,32 @@
     align-items: center;
   }
 }
+
+
+/* brief 004 tokens */
+
+
+
+.orders-table-container,
+.contact-requests-table-container,
+.products-table-container,
+.products-management,
+.order-details-modal,
+.table-wrapper {
+  max-width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.table-wrapper,
+.orders-table-container,
+.contact-requests-table-container,
+.products-table-container,
+.order-items-table {
+  overflow-x: auto;
+}
+.section-title,
+.modal-title {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+

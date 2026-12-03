@@ -10,7 +10,6 @@ import AboutSection from './components/AboutSection';
 import MeetingBand from './components/MeetingBand';
 import ProductCatalog from './components/ProductCatalog';
 import emblemImg from './assets/emblem.svg';
-import CheckoutPage from './components/CheckoutPage';
 import ThankYouPage from './components/ThankYouPage';
 import WhatsAppButton from './components/WhatsAppButton';
 import LegalPage from './components/LegalPage';
@@ -551,13 +550,6 @@ function App() {
     setShowAdminModal(false);
   };
 
-  // Handle order completion
-  const handleOrderComplete = (order) => {
-    setCart([]); // Clear cart
-    setCompletedOrder(order);
-    setShowCheckout(false);
-  };
-
   // Logout functions
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -768,22 +760,6 @@ function App() {
                 setCatalogFilter('all');
               }}
             />
-          )}
-          {false && showCheckout && !completedOrder && (
-            <div hidden={Boolean(legalKey)}>
-              <CheckoutPage
-                cart={cart}
-                language={language}
-                user={user}
-                stockAlerts={stockAlerts}
-                onUpdateQuantity={updateQuantity}
-                onOrderComplete={handleOrderComplete}
-                onBack={() => {
-                  setShowCheckout(false);
-                  setShowCart(true);
-                }}
-              />
-            </div>
           )}
           {!legalKey && !completedOrder && !showCheckout && (
               <>

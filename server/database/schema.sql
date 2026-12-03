@@ -95,6 +95,24 @@ CREATE TABLE IF NOT EXISTS products (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------------
+-- Product photos
+-- One photo per product, uploaded from the admin. Stored in the database so
+-- it survives redeploys (Railway's disk is wiped on every deploy) and is
+-- included in MySQL backups. products.image_url points at
+-- /api/products/:id/image?v=<upload time>, which serves this row.
+-- No foreign key: older local databases may have a different products.id
+-- type. The upload route checks that the product exists.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS product_images (
+    product_id INT UNSIGNED NOT NULL,
+    mime_type VARCHAR(32) NOT NULL,
+    byte_size INT UNSIGNED NOT NULL,
+    data MEDIUMBLOB NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (product_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
 -- Meeting / contact requests
 -- meeting_time is HH:MM (VARCHAR(10) per the latest booking script).
 -- One row per date+time, which is the rule contactController already enforces.

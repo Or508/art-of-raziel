@@ -35,11 +35,8 @@ const COVERTS = [
   [260, 140, -66, 0.72], [262, 146, -52, 0.7], [263, 152, -38, 0.64], [263, 159, -24, 0.56], [262, 165, -10, 0.46],
 ];
 
-export default function WingedEmblem({ label, withHalo = true, className = '' }) {
-  const id = useId().replace(/:/g, '');
-  const g = (n) => `${n}-${id}`; // unique gradient ids, safe when rendered more than once
-
-  const Wing = () => (
+function Wing({ g }) {
+  return (
     <g className="wing">
       <g fill={`url(#${g('wingDeep')})`} className="feather-edge">
         {PRIMARIES.map(([x, y, r, s], i) => (
@@ -53,6 +50,11 @@ export default function WingedEmblem({ label, withHalo = true, className = '' })
       </g>
     </g>
   );
+}
+
+export default function WingedEmblem({ label, withHalo = true, className = '' }) {
+  const id = useId().replace(/:/g, '');
+  const g = (n) => `${n}-${id}`; // unique gradient ids, safe when rendered more than once
 
   const svg = (
     <svg className={`winged-emblem ${className}`} viewBox="0 0 400 240" role="img" aria-label={label}>
@@ -69,8 +71,8 @@ export default function WingedEmblem({ label, withHalo = true, className = '' })
         <path id={g('feather')} d="M0,0 C30,-12 70,-4 100,14 C70,6 30,10 0,0 Z" />
       </defs>
 
-      <Wing />
-      <g transform="translate(400,0) scale(-1,1)"><Wing /></g>
+      <Wing g={g} />
+      <g transform="translate(400,0) scale(-1,1)"><Wing g={g} /></g>
 
       <circle cx="200" cy="140" r="66" fill="#0B1626" />
       <circle cx="200" cy="140" r="64" fill="none" stroke={`url(#${g('gold')})`} strokeWidth="5" />

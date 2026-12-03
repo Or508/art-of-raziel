@@ -2,25 +2,75 @@
 const db = require('../config/db');
 const { sendEmail } = require('../utils/sendEmail');
 const { appendContactToSheet } = require('../utils/googleSheets');
+const { escapeHtml } = require('../utils/escapeHtml');
+
+const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+function optionalText(value, max) {
+  if (value === undefined || value === null || value === '') return { value: null };
+  if (typeof value !== 'string' || value.length > max) return { error: true };
+  const trimmed = value.trim();
+  return { value: trimmed || null };
+}
+
+// Validates the public meeting form. Returns the clean fields or { error }.
+function readContactInput(body) {
+  const input = body && typeof body === 'object' ? body : {};
+  const { fullName, email, meeting_date: meetingDate, meeting_time: meetingTime } = input;
+
+  if (typeof fullName !== 'string' || !fullName.trim() || fullName.length > 120
+      || typeof email !== 'string' || email.length > 255 || !EMAIL_PATTERN.test(email.trim())) {
+    return { error: 'Full name and a valid email are required' };
+  }
+  if (typeof meetingDate !== 'string' || !DATE_PATTERN.test(meetingDate)
+      || Number.isNaN(Date.parse(`${meetingDate}T00:00:00Z`))
+      || typeof meetingTime !== 'string' || !TIME_PATTERN.test(meetingTime)) {
+    return { error: 'meeting_date (YYYY-MM-DD) and meeting_time (HH:MM) are required' };
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (meetingDate < today) {
+    return { error: 'The meeting date has passed' };
+  }
+
+  const phone = optionalText(input.phone, 32);
+  const notes = optionalText(input.notes, 2000);
+  if (phone.error || notes.error) {
+    return { error: 'Phone or notes are not valid' };
+  }
+
+  const meetingType = input.meetingType === undefined || input.meetingType === null || input.meetingType === ''
+    ? 'zoom'
+    : input.meetingType;
+  if (!['zoom', 'inPerson'].includes(meetingType)) {
+    return { error: 'Invalid meeting type' };
+  }
+  const channel = input.channel === undefined || input.channel === null || input.channel === '' ? null : input.channel;
+  if (channel !== null && !['whatsapp', 'sheet'].includes(channel)) {
+    return { error: 'Invalid channel' };
+  }
+
+  return {
+    fullName: fullName.trim(),
+    email: email.trim(),
+    phone: phone.value,
+    meetingType,
+    channel,
+    notes: notes.value,
+    meeting_date: meetingDate,
+    meeting_time: meetingTime,
+  };
+}
 
 // Create a new contact request
 exports.createContactRequest = async (req, res) => {
   try {
-    const { fullName, email, phone, meetingType, channel, notes, meeting_date, meeting_time } = req.body;
-
-    if (!fullName || !email) {
-      return res.status(400).json({
-        success: false,
-        message: 'Full name and email are required'
-      });
+    const input = readContactInput(req.body);
+    if (input.error) {
+      return res.status(400).json({ success: false, message: input.error });
     }
-
-    if (!meeting_date || !meeting_time) {
-      return res.status(400).json({
-        success: false,
-        message: 'meeting_date and meeting_time are required'
-      });
-    }
+    const { fullName, email, phone, meetingType, channel, notes, meeting_date, meeting_time } = input;
 
     // Prevent double-booking for the same date+time (source of truth is the DB)
     const [alreadyBooked] = await db.execute(
@@ -73,14 +123,14 @@ exports.createContactRequest = async (req, res) => {
       const adminEmailSubject = 'New contact request - Art of Raziel';
       const adminEmailHtml = `
         <h2>New Contact Request</h2>
-        <p><strong>Full Name:</strong> ${createdRequest.fullName}</p>
-        <p><strong>Email:</strong> ${createdRequest.email}</p>
-        <p><strong>Phone:</strong> ${createdRequest.phone || '-'}</p>
-        <p><strong>Meeting Type:</strong> ${createdRequest.meetingType}</p>
-        <p><strong>Channel:</strong> ${createdRequest.channel || '-'}</p>
-        <p><strong>Meeting Date:</strong> ${createdRequest.meeting_date || '-'}</p>
-        <p><strong>Meeting Time:</strong> ${createdRequest.meeting_time || '-'}</p>
-        <p><strong>Notes:</strong><br/>${createdRequest.notes || '-'}</p>
+        <p><strong>Full Name:</strong> ${escapeHtml(createdRequest.fullName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(createdRequest.email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(createdRequest.phone || '-')}</p>
+        <p><strong>Meeting Type:</strong> ${escapeHtml(createdRequest.meetingType)}</p>
+        <p><strong>Channel:</strong> ${escapeHtml(createdRequest.channel || '-')}</p>
+        <p><strong>Meeting Date:</strong> ${escapeHtml(createdRequest.meeting_date || '-')}</p>
+        <p><strong>Meeting Time:</strong> ${escapeHtml(createdRequest.meeting_time || '-')}</p>
+        <p><strong>Notes:</strong><br/>${escapeHtml(createdRequest.notes || '-').replace(/\n/g, '<br/>')}</p>
       `;
 
       try {

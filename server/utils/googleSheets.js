@@ -35,16 +35,22 @@ async function appendContactToSheet(requestData) {
     const sheet = doc.sheetsByIndex[0];
 
     const now = new Date();
+    // A cell that starts with = + - @ is run as a formula by Sheets. Prefix it
+    // with ' so text from the public form stays text.
+    const cell = (value) => {
+      const text = String(value ?? '');
+      return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+    };
     const row = {
       Date: now.toISOString(),
-      Name: requestData.fullName || '',
-      Email: requestData.email || '',
-      Phone: requestData.phone || '',
-      'Meeting Type': requestData.meetingType || '',
-      Channel: requestData.channel || '',
-      'Meeting Date': requestData.meeting_date || '',
-      'Meeting Time': requestData.meeting_time || '',
-      Notes: requestData.notes || '',
+      Name: cell(requestData.fullName),
+      Email: cell(requestData.email),
+      Phone: cell(requestData.phone),
+      'Meeting Type': cell(requestData.meetingType),
+      Channel: cell(requestData.channel),
+      'Meeting Date': cell(requestData.meeting_date),
+      'Meeting Time': cell(requestData.meeting_time),
+      Notes: cell(requestData.notes),
     };
 
     await sheet.addRow(row);

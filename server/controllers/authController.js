@@ -2,10 +2,21 @@ const User = require('../models/User');
 const Admin = require('../models/Admin');
 const { generateToken } = require('../middleware/auth');
 
+// Email and password must be plain strings. An object here would otherwise
+// reach the SQL placeholder and change the query's meaning.
+function readCredentials(body) {
+    const { email, password } = body && typeof body === 'object' ? body : {};
+    if (typeof email !== 'string' || typeof password !== 'string') return {};
+    if (email.length > 255 || password.length > 200) return {};
+    return { email: email.trim(), password };
+}
+
 // User Registration
 const register = async (req, res) => {
     try {
-        const { email, password, first_name, last_name, phone } = req.body;
+        const { email, password } = readCredentials(req.body);
+        const { first_name, last_name, phone } = req.body || {};
+        const optionalName = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) || null : null);
 
         // Validation
         if (!email || !password) {
@@ -15,10 +26,10 @@ const register = async (req, res) => {
             });
         }
 
-        if (password.length < 6) {
+        if (password.length < 8) {
             return res.status(400).json({
                 success: false,
-                message: 'Password must be at least 6 characters'
+                message: 'Password must be at least 8 characters'
             });
         }
 
@@ -35,9 +46,9 @@ const register = async (req, res) => {
         const user = await User.create({
             email,
             password,
-            first_name,
-            last_name,
-            phone
+            first_name: optionalName(first_name, 100),
+            last_name: optionalName(last_name, 100),
+            phone: optionalName(phone, 32)
         });
 
         // Generate token
@@ -72,7 +83,7 @@ const register = async (req, res) => {
 // User Login
 const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = readCredentials(req.body);
 
         // Validation
         if (!email || !password) {
@@ -132,7 +143,7 @@ const login = async (req, res) => {
 // Admin Login
 const adminLogin = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = readCredentials(req.body);
 
         // Validation
         if (!email || !password) {

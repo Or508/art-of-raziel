@@ -1,5 +1,49 @@
 # Status log (newest first)
 
+## 2026-11-24 — Claude (review of brief 004, security pass)
+- Brief 004 reviewed: lint 0 errors (3 old warnings), build passes, no cyan left in `client/src`, admin screen uses `/api/admin/products`, PUT/POST, hide/show; English names from `title_en`. Cursor's test product "מוצר בדיקה" stays hidden in the local DB (not in the Railway seed).
+- Server security:
+  - `helmet` with a CSP (own scripts only, Google Fonts, own images), `frame-ancestors 'none'`, HSTS, nosniff, no `X-Powered-By`; `upgrade-insecure-requests` only when `NODE_ENV=production`. CORP `same-site` so dev (5173 → 5000 photos) still works.
+  - `npm audit fix` + `nodemailer` 10: `npm audit --omit=dev` reports 0 vulnerabilities (was 11, one critical).
+  - Login/register accept only string email/password (an object could reach a SQL placeholder). New customer passwords need 8+ characters.
+  - `verifyAdmin` checks the admin still exists and is active on every request; admin tokens last 1 day (customers 7); JWTs pinned to HS256. In production the server refuses to start with a `JWT_SECRET` under 32 characters.
+  - Contact form validated (name, email, date not in the past, HH:MM, meeting type, channel, lengths) and escaped in the admin email; Google Sheets cells starting with = + - @ are prefixed so they stay text. `escapeHtml` moved to `server/utils/escapeHtml.js`.
+- Tested on a scratch DB with the production build (dropped after): 25 checks pass (headers, object logins 400, forged `alg=none` 401, customer token on admin 403, deactivated admin 401 at once, contact validation, photo upload). The built site under the CSP: 14 cards, all three fonts load, no console errors.
+- Small client exception (Cursor was idle): `AuthModal.jsx` sign-up password `minLength` 8 with a hint; login unchanged.
+- `docs/DEPLOY-RAILWAY.md`: add `NODE_ENV=production`, `JWT_SECRET` 32+ characters.
+
+## 2026-11-23 — Cursor (brief 004)
+- The admin products screen loads `GET /api/admin/products`, including hidden products. Add calls `POST /api/products`. Edit calls `PUT` with only the changed fields. The trash button is now hide/show (`is_active`); hiding asks first. Hidden rows are dimmed and marked "מוסתר" / "Hidden". Photos, stock, and saves refresh the table and the storefront. The trending badge and the modal's status and image fields are gone. The price column shows USD and the shekel site price.
+- English catalog names and descriptions prefer `title_en` / `description_en`, then the mock text, then Hebrew. Shared in `client/src/utils/catalogProduct.js`.
+- Contact modal, admin dashboard, orders, order details, contact requests, and products management no longer use the cyan glows. Tables stay inside their own box at 375px.
+- Checked locally: added "מוצר בדיקה" / "Test product", changed its price to $12 and saw $12 / 44 ₪ on the site, hid it, showed it, and hid it again. It is left hidden. Real catalog prices were not edited (large mezuzah still $250). English catalog and cart show "Test product" and the seeded English names. At 375px the page does not scroll sideways.
+- `npm run lint --prefix client` passed (3 existing react-hooks warnings, 0 errors). `npm run build --prefix client` passed.
+
+## 2026-11-23 — Claude (admin products API, English names)
+- `POST /api/products` (create), validated `PUT /api/products/:id` (any subset; `{ is_active: false }` hides), `GET /api/admin/products` (hidden included). Validation in `server/utils/productFields.js`; `Product.update` no longer takes raw body keys. No delete: orders reference products.
+- `dbOptions.decimalNumbers`: prices and totals come back as numbers. On a fresh schema they were `"250.00"` strings, which would have broken client math on Railway.
+- `seed-products.json` now has `title_en` / `description_en` for all 14. `initDb` adds missing `title_en` / `description_en` columns on older DBs and fills empty English text by Hebrew title (never overwrites). Applied to the local DB.
+- Tested on a scratch DB (dropped after): 14/14 English filled, create 201 / invalid 400 with field list / no token 401, update 200 / bad stock 400 / unknown fields 400 / missing 404, hide removes from the public catalog and stays in the admin list, a test order totals 1100 as a number.
+- Opened brief 004 for Cursor: wire add/edit/hide in the admin products screen, English names from the DB, restyle `ContactModal` and the admin CSS.
+
+## 2026-11-23 — Claude (review of brief 003)
+- Read the diff (`productVisuals`, `mediaUrl`, `utils/productPhoto.js`, `ProductPhotoCell`). Lint 0 errors (3 old hook warnings), build passes.
+- Storefront on the local API: 14 cards, 11 amulets show the illustration with the "תמונה להמחשה" label and an alt that says so, 0 broken images, no horizontal scroll. The local DB has no leftover test photos.
+- Admin upload in the UI not repeated by Claude (needs the real admin password); the server side was tested separately.
+
+## 2026-11-23 — Cursor (brief 003)
+- Product photos use `mediaUrl` in `client/src/utils/api.js`, so a relative `/api/products/:id/image?v=` address goes through the API base in dev. Catalog, cart, and the admin table all read that URL from `normalizeProductFromDB`.
+- Image order: uploaded photo, then the local large mezuzah, medium mezuzah, and Seal of Solomon, then `client/src/assets/amulet-illustration.jpg` for an amulet with no photo (label "תמונה להמחשה" / "Illustration only", `imageIsIllustration`), then the emblem placeholder. The label is not shown on cart thumbnails.
+- Admin product rows upload, replace, and remove a photo. The file is shrunk in the browser (longer side at most 1600px, JPEG 0.85, EXIF rotation where the browser supports it) and sent as the raw body of `PUT /api/products/:id/image`. Remove confirms, then `DELETE`. Success refreshes the product list without a page reload. Errors use the brief's Hebrew and English copy. On a phone the row stacks and the buttons are 44px tall.
+- Checked on the local API: signed in as admin, uploaded a photo to one amulet, saw it in the catalog without reloading, replaced it, removed it, and the illustration came back. At 375px the catalog and the products table do not scroll sideways.
+- `npm run lint --prefix client` passed (3 existing react-hooks warnings, 0 errors). `npm run build --prefix client` passed.
+
+## 2026-11-23 — Claude (product photos, server)
+- New `product_images` table in `schema.sql` (one photo per product, stored in MySQL so it survives Railway redeploys and is in the backups). `initDb` creates it; already applied to the local DB.
+- `server/controllers/productImageController.js` + routes in `productRoutes.js`: `PUT /api/products/:id/image` (admin, raw JPEG/PNG/WebP body, max 4 MB, checks the file signature), `DELETE` (admin), `GET` (public, cached a year, `?v=` changes per upload). Upload sets `products.image_url` to `/api/products/:id/image?v=…`.
+- Tested on a scratch DB (dropped after): no token 401, fake PNG 415, text 415, 5 MB 413, missing product 404, upload 200 and bytes identical on GET, re-upload changes the URL, delete clears `image_url` and GET returns 404.
+- Opened brief 003 for Cursor: `mediaUrl` helper, illustrative amulet photo with a "תמונה להמחשה" label, upload/replace/remove in the admin products table with in-browser resize. The illustration file goes in `docs/agents/assets/amulet-illustration.jpg` (the user is saving it there).
+
 ## 2026-11-23 — Claude (review of brief 002)
 - Reviewed the redesign: lint 0 errors, build passes. Desktop at 1280 matches the approved mockup (header, hero, trust strip, catalog grid with chips, about, meeting band, footer). At 375px `scrollWidth` equals the viewport: no horizontal overflow.
 - Admin tables (`OrdersTable.css`, `OrderDetailsModal.css`) still use the old cyan. That was out of scope; fold it into the next client brief.

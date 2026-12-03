@@ -16,7 +16,15 @@ const HeroSection = ({ language, onViewCatalog }) => {
         }
       />
       <p className="hero-wordmark">ART OF RAZIEL</p>
-      <h1>{he ? 'אמנות קודש בעבודת יד' : 'Sacred art, made by hand'}</h1>
+      <h1>
+        {he ? (
+          <>
+            אמנות קודש <span className="hero-keep">בעבודת יד</span>
+          </>
+        ) : (
+          'Sacred art, made by hand'
+        )}
+      </h1>
       <div className="ornament-rule" aria-hidden="true"><span /></div>
       <p className="hero-sub">
         {he

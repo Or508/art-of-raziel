@@ -4,7 +4,7 @@
 // Every line marked [למלא] / [TO FILL] needs real details before launch,
 // and the whole text should be read by a lawyer or accountant.
 
-const UPDATED = '2026-11-22';
+const UPDATED = '2026-12-03';
 
 export const legalPages = {
   privacy: {
@@ -15,14 +15,13 @@ export const legalPages = {
         {
           heading: 'מי אנחנו',
           paragraphs: [
-            'האתר Art of Raziel מציג ומוכר יצירות של האמן רזיאל [למלא: שם מלא]. ליצירת קשר: [למלא: כתובת מייל] או בוואטסאפ דרך הכפתור באתר.',
+            'האתר Art of Raziel מציג יצירות של האמן רזיאל יוסף. אין הזמנה ואין תשלום באתר. כל שאלה, יצירה או תיאום פגישה מראש נעשים בוואטסאפ דרך הכפתור באתר.',
           ],
         },
         {
           heading: 'איזה מידע נאסף',
           paragraphs: [
-            'כשאתם שולחים הזמנה: שם, מייל, טלפון, כתובת למשלוח, הפריטים שהוזמנו והערות שכתבתם.',
-            'כשאתם קובעים פגישה או פונים אלינו: שם, מייל, טלפון, תאריך ושעה מבוקשים והודעתכם.',
+            'האתר לא שומר הזמנה ולא טופס פגישה. שיחה על יצירה, מחיר, משלוח או פגישה נפתחת בוואטסאפ, ומשם רזיאל מקבל את ההודעה.',
             'אם נרשמתם לאתר: מייל, שם וסיסמה. הסיסמה נשמרת מוצפנת (hash) ואיננו יכולים לראות אותה.',
             'איננו אוספים פרטי כרטיס אשראי. לא מתבצע תשלום באתר.',
           ],
@@ -30,31 +29,31 @@ export const legalPages = {
         {
           heading: 'למה המידע משמש',
           paragraphs: [
-            'לטיפול בהזמנה, לתיאום תשלום ומשלוח, לקביעת פגישות ולמענה לפניות. איננו שולחים דיוור שיווקי בלי הסכמה, ואיננו מוכרים מידע לאף אחד.',
+            'כדי להציג את הקטלוג ולפתוח שיחת וואטסאפ. איננו שולחים דיוור שיווקי בלי הסכמה, ואיננו מוכרים מידע לאף אחד.',
           ],
         },
         {
           heading: 'עם מי המידע משותף',
           paragraphs: [
-            'רק עם שירותים שהאתר צריך כדי לפעול: שרת האחסון ומסד הנתונים, שירות המייל ששולח הודעות על הזמנות, וכשאתם בוחרים בכך, וואטסאפ. חלק מהשירותים האלה פועלים מחוץ לישראל.',
+            'רק עם שירותים שהאתר צריך כדי לפעול: שרת האחסון ומסד הנתונים, וכשאתם בוחרים בכך, וואטסאפ. חלק מהשירותים האלה פועלים מחוץ לישראל.',
           ],
         },
         {
           heading: 'כמה זמן נשמר המידע',
           paragraphs: [
-            'פרטי הזמנות נשמרים כל עוד נדרש לניהול ההזמנה ולפי חובות שמירת מסמכים על פי דין. פניות ופגישות נמחקות כשאין בהן עוד צורך.',
+            'פרטי חשבון, אם נרשמתם, נשמרים כל עוד החשבון קיים. שיחת הוואטסאפ נשמרת אצל וואטסאפ לפי התנאים שלהם.',
           ],
         },
         {
           heading: 'הזכויות שלכם',
           paragraphs: [
-            'אתם רשאים לבקש לעיין במידע עליכם, לתקן אותו או למחוק אותו. כתבו לנו ל־[למלא: כתובת מייל] ונענה תוך זמן סביר.',
+            'אתם רשאים לבקש לעיין במידע עליכם, לתקן אותו או למחוק אותו. כתבו לרזיאל בוואטסאפ דרך הכפתור באתר.',
           ],
         },
         {
           heading: 'עוגיות ואחסון בדפדפן',
           paragraphs: [
-            'האתר שומר בדפדפן שלכם את סל הקניות, את שפת התצוגה ואת פרטי ההתחברות שלכם. איננו משתמשים בעוגיות פרסום או מעקב.',
+            'האתר שומר בדפדפן את שפת התצוגה ואת פרטי ההתחברות, אם התחברתם. איננו משתמשים בעוגיות פרסום או מעקב.',
           ],
         },
       ],
@@ -66,14 +65,13 @@ export const legalPages = {
         {
           heading: 'Who we are',
           paragraphs: [
-            'Art of Raziel presents and sells works by the artist Raziel [TO FILL: full name]. Contact: [TO FILL: email] or WhatsApp through the button on the site.',
+            'Art of Raziel shows works by the artist Raziel Yosef. The site does not take an order or a payment. Any question, piece, or meeting arranged ahead of time goes to WhatsApp through the button on the site.',
           ],
         },
         {
           heading: 'What we collect',
           paragraphs: [
-            'When you send an order: name, email, phone, shipping address, the items ordered, and any notes you write.',
-            'When you book a meeting or contact us: name, email, phone, the requested date and time, and your message.',
+            'The site does not store an order or a meeting form. A conversation about a piece, a price, shipping, or a meeting opens in WhatsApp, and Raziel receives it there.',
             'If you create an account: email, name, and password. The password is stored as a hash, and we cannot see it.',
             'We do not collect credit card details. No payment is taken on the site.',
           ],
@@ -81,31 +79,31 @@ export const legalPages = {
         {
           heading: 'How we use it',
           paragraphs: [
-            'To handle your order, arrange payment and shipping, schedule meetings, and answer you. We do not send marketing without your consent, and we never sell your data.',
+            'To show the catalog and open a WhatsApp chat. We do not send marketing without your consent, and we never sell your data.',
           ],
         },
         {
           heading: 'Who we share it with',
           paragraphs: [
-            'Only services the site needs to run: the hosting server and database, the email service that sends order notifications, and WhatsApp when you choose to use it. Some of these services operate outside Israel.',
+            'Only services the site needs to run: the hosting server and database, and WhatsApp when you choose to use it. Some of these services operate outside Israel.',
           ],
         },
         {
           heading: 'How long we keep it',
           paragraphs: [
-            'Order details are kept as long as needed to handle the order and as record-keeping law requires. Contact and meeting requests are deleted when no longer needed.',
+            'Account details, if you registered, stay while the account exists. A WhatsApp chat is kept by WhatsApp under its own terms.',
           ],
         },
         {
           heading: 'Your rights',
           paragraphs: [
-            'You may ask to see, correct, or delete the data we hold about you. Write to [TO FILL: email] and we will answer within a reasonable time.',
+            'You may ask to see, correct, or delete the data we hold about you. Message Raziel on WhatsApp through the button on the site.',
           ],
         },
         {
           heading: 'Cookies and browser storage',
           paragraphs: [
-            'The site keeps your cart, display language, and sign-in in your browser. We do not use advertising or tracking cookies.',
+            'The site keeps your display language and your sign-in, if you signed in, in your browser. We do not use advertising or tracking cookies.',
           ],
         },
       ],
@@ -120,21 +118,19 @@ export const legalPages = {
         {
           heading: 'המוכר',
           paragraphs: [
-            'המוכר הוא האמן רזיאל [למלא: שם מלא ופרטי העסק]. ליצירת קשר: [למלא: כתובת מייל], וואטסאפ דרך הכפתור באתר.',
+            'היצירות הן של האמן רזיאל יוסף. ליצירת קשר: וואטסאפ דרך הכפתור באתר.',
           ],
         },
         {
           heading: 'איך מזמינים',
           paragraphs: [
-            'בוחרים יצירות, ממלאים פרטים ושולחים בקשת הזמנה. לא מתבצע תשלום באתר. אחרי שליחת ההזמנה רזיאל ייצור איתכם קשר לאישור ההזמנה, לתיאום אמצעי התשלום ולתיאום המשלוח.',
-            'ההזמנה מחייבת רק אחרי שאישרתם אותה מול רזיאל ושולם עליה.',
+            'בוחרים יצירה וכותבים לרזיאל בוואטסאפ. אין טופס הזמנה ואין תשלום באתר. מחיר, משלוח ופגישה מראש מתואמים שם, והעסקה מחייבת רק אחרי שסוכמה מול רזיאל.',
           ],
         },
         {
           heading: 'מחירים',
           paragraphs: [
-            'המחירים באתר נקבעים בדולר אמריקאי. המחיר בשקלים שמוצג בעברית הוא לפי שער משוער, והסכום הסופי לתשלום ייקבע בעת תיאום התשלום.',
-            '[למלא: האם המחיר כולל מע"מ / מיסים, ומה עלות המשלוח לישראל ולחו"ל.]',
+            'המחירים באתר נקבעים בדולר אמריקאי. המחיר בשקלים שמוצג בעברית הוא לפי שער משוער. המס, המשלוח והסכום הסופי נקבעים בשיחת הוואטסאפ, לא באתר.',
           ],
         },
         {
@@ -146,21 +142,20 @@ export const legalPages = {
         {
           heading: 'משלוח ואיסוף',
           paragraphs: [
-            '[למלא: לאן שולחים, באיזו חברה, זמני משלוח משוערים, והאם אפשר לאסוף ומאיפה.]',
+            'יעד המשלוח, חברת המשלוח, הזמן המשוער והאפשרות לאסוף נקבעים מול רזיאל בוואטסאפ, לפי היצירה.',
           ],
         },
         {
           heading: 'ביטול והחזרות',
           paragraphs: [
-            'אפשר לבטל הזמנה לפני ששולמה ונשלחה, בהודעה בוואטסאפ או במייל.',
-            'לאחר קבלת המוצר, ביטול והחזרה יתאפשרו בהתאם לחוק הגנת הצרכן. יצירות שהוכנו במיוחד עבורכם לפי הזמנה (למשל עם שם או נוסח אישי) אינן ניתנות להחזרה, אלא אם הגיעו פגומות.',
-            '[למלא: מי משלם על משלוח ההחזרה ותוך כמה ימים מחזירים את הכסף.]',
+            'ביטול לפני שהיצירה שולמה ונשלחה נעשה בהודעה בוואטסאפ.',
+            'אחרי קבלת היצירה, ביטול והחזרה לפי חוק הגנת הצרכן. יצירה שהוכנה במיוחד (למשל עם שם או נוסח אישי) אינה ניתנת להחזרה, אלא אם הגיעה פגומה. מי משלם על משלוח ההחזרה ומתי מוחזר הכסף נקבעים באותה שיחה.',
           ],
         },
         {
           heading: 'אחריות',
           paragraphs: [
-            'אם יצירה הגיעה פגומה או שונה מההזמנה, פנו אלינו תוך [למלא] ימים עם תמונה ונמצא פתרון: תיקון, החלפה או החזר.',
+            'אם יצירה הגיעה פגומה או שונה ממה שסוכם, כתבו בוואטסאפ עם תמונה בהקדם. רזיאל יציע תיקון, החלפה או החזר.',
           ],
         },
       ],
@@ -172,21 +167,19 @@ export const legalPages = {
         {
           heading: 'The seller',
           paragraphs: [
-            'The seller is the artist Raziel [TO FILL: full name and business details]. Contact: [TO FILL: email], or WhatsApp through the button on the site.',
+            'The works are by the artist Raziel Yosef. Contact is WhatsApp through the button on the site.',
           ],
         },
         {
           heading: 'How ordering works',
           paragraphs: [
-            'Choose works, fill in your details, and send an order request. No payment is taken on the site. After you send it, Raziel will contact you to confirm the order and arrange payment and shipping.',
-            'An order is binding only after you confirm it with Raziel and it is paid.',
+            'Choose a piece and write to Raziel on WhatsApp. There is no order form and no payment on the site. Price, shipping, and a meeting ahead of time are agreed there, and a sale is binding only after you and Raziel agree.',
           ],
         },
         {
           heading: 'Prices',
           paragraphs: [
-            'Prices are set in US dollars. The shekel price shown in Hebrew uses an approximate rate, and the final amount is set when payment is arranged.',
-            '[TO FILL: whether prices include tax, and shipping costs to Israel and abroad.]',
+            'Prices on the site are set in US dollars. The shekel price shown in Hebrew uses an approximate rate. Tax, shipping, and the final amount are set in the WhatsApp conversation, not on the site.',
           ],
         },
         {
@@ -198,21 +191,20 @@ export const legalPages = {
         {
           heading: 'Shipping and pickup',
           paragraphs: [
-            '[TO FILL: where you ship, which carrier, estimated delivery times, and whether pickup is possible and where.]',
+            'Where a piece is sent, which carrier is used, how long it takes, and whether pickup is possible are agreed with Raziel on WhatsApp for that piece.',
           ],
         },
         {
           heading: 'Cancellations and returns',
           paragraphs: [
-            'You can cancel an order before it is paid and shipped by sending a message on WhatsApp or by email.',
-            'After delivery, cancellation and returns follow consumer protection law. Pieces made especially for you (for example with a personal name or text) cannot be returned unless they arrived damaged.',
-            '[TO FILL: who pays return shipping and how many days a refund takes.]',
+            'A cancellation before a piece is paid and sent is a WhatsApp message.',
+            'After delivery, cancellation and returns follow consumer protection law. A piece made especially for you (for example with a personal name or text) cannot be returned unless it arrived damaged. Who pays return shipping, and when money is returned, is agreed in that conversation.',
           ],
         },
         {
           heading: 'Damaged items',
           paragraphs: [
-            'If a piece arrives damaged or different from your order, contact us within [TO FILL] days with a photo and we will repair, replace, or refund it.',
+            'If a piece arrives damaged or different from what was agreed, send a WhatsApp message with a photo as soon as you can. Raziel will offer a repair, a replacement, or a refund.',
           ],
         },
       ],
@@ -245,7 +237,7 @@ export const legalPages = {
         {
           heading: 'נתקלתם בבעיה?',
           paragraphs: [
-            'נשמח לשמוע ולתקן. רכז/ת הנגישות: [למלא: שם], [למלא: טלפון], [למלא: כתובת מייל].',
+            'נשמח לשמוע ולתקן. כתבו לרזיאל יוסף בוואטסאפ דרך הכפתור באתר, וציינו מה לא עבד.',
           ],
         },
       ],
@@ -275,7 +267,7 @@ export const legalPages = {
         {
           heading: 'Found a problem?',
           paragraphs: [
-            'Tell us and we will fix it. Accessibility contact: [TO FILL: name], [TO FILL: phone], [TO FILL: email].',
+            'Tell us and we will fix it. Message Raziel Yosef on WhatsApp through the button on the site, and say what failed.',
           ],
         },
       ],

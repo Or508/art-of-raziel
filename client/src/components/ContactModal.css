@@ -53,8 +53,8 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  background: radial-gradient(circle at top, rgba(0, 212, 255, 0.4), rgba(2, 2, 2, 0.9));
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  background: radial-gradient(circle at top, var(--line), rgba(2, 2, 2, 0.9));
+  box-shadow: none;
   margin-bottom: 10px;
 }
 
@@ -115,9 +115,7 @@
 .contact-form-column input:focus,
 .contact-modal-form textarea:focus {
   border-color: var(--gold);
-  box-shadow:
-    0 0 18px rgba(212, 175, 55, 0.4),
-    inset 0 0 10px rgba(212, 175, 55, 0.1);
+  box-shadow: none;
   background: rgba(15, 15, 15, 0.95);
 }
 
@@ -157,7 +155,7 @@
 .contact-radio-card .contact-radio-emoji {
   grid-row: span 2;
   font-size: 1.5rem;
-  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.6));
+  filter: drop-shadow(0 0 6px var(--line));
 }
 
 .contact-radio-title {
@@ -173,10 +171,8 @@
 
 .contact-radio-card.active {
   border-color: var(--gold);
-  box-shadow:
-    0 0 18px rgba(212, 175, 55, 0.5),
-    0 0 16px rgba(0, 212, 255, 0.35);
-  background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.22), rgba(8, 8, 8, 0.95));
+  box-shadow: none;
+  background: radial-gradient(circle at top left, var(--line), rgba(8, 8, 8, 0.95));
   transform: translateY(-2px);
 }
 
@@ -189,17 +185,17 @@
   color: rgba(255, 255, 255, 0.9);
   background: rgba(10, 10, 10, 0.9);
   border: 1px solid rgba(212, 175, 55, 0.3);
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+  box-shadow: none;
 }
 
 .meeting-info-box.zoom {
-  border-color: rgba(0, 212, 255, 0.7);
-  box-shadow: 0 0 18px rgba(0, 212, 255, 0.4);
+  border-color: var(--line);
+  box-shadow: none;
 }
 
 .meeting-info-box.in-person {
   border-color: rgba(212, 175, 55, 0.9);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  box-shadow: none;
 }
 
 .contact-channel-group {
@@ -225,9 +221,9 @@
 }
 
 .contact-radio-pill.active {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(212, 175, 55, 0.3));
+  background: linear-gradient(135deg, var(--line), rgba(212, 175, 55, 0.3));
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
+  box-shadow: none;
 }
 
 .contact-modal-footer {
@@ -258,7 +254,7 @@
 .contact-secondary-btn:hover:not(:disabled) {
   background: rgba(212, 175, 55, 0.15);
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 .contact-primary-btn {
@@ -269,7 +265,7 @@
 
 .contact-primary-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 0 28px rgba(212, 175, 55, 0.7);
+  box-shadow: none;
 }
 
 .contact-primary-btn:disabled,
@@ -329,7 +325,7 @@
 
 .time-slot-btn:hover:not(:disabled) {
   border-color: var(--gold);
-  box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -339,9 +335,9 @@
 }
 
 .time-slot-btn.active {
-  background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.22), rgba(212, 175, 55, 0.3));
+  background: radial-gradient(circle at top left, var(--line), rgba(212, 175, 55, 0.3));
   border-color: var(--gold);
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+  box-shadow: none;
   color: #ffffff;
 }
 
@@ -409,7 +405,7 @@
 
 .booking-week-arrow:hover:not(:disabled) {
   border-color: var(--gold);
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+  box-shadow: none;
 }
 
 .booking-week-range {
@@ -438,7 +434,7 @@
 
 .booking-day-card:hover:not(:disabled) {
   border-color: var(--gold);
-  box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -449,7 +445,7 @@
 
 .booking-day-card.selected {
   border-color: var(--gold);
-  background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.18), rgba(212, 175, 55, 0.22));
+  background: radial-gradient(circle at top left, var(--line), rgba(212, 175, 55, 0.22));
   color: #ffffff;
 }
 
@@ -486,7 +482,7 @@
   font-size: 0.95rem;
   color: #ffffff;
   background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-  box-shadow: 0 0 22px rgba(37, 211, 102, 0.25);
+  box-shadow: none;
   transition: all 0.25s ease;
 }
 
@@ -518,4 +514,24 @@
 .contact-modal-container * {
   box-shadow: none;
 }
+
+
+
+/* brief 004 tokens */
+
+
+.contact-modal-container,
+.booking-modal,
+.modal-container {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  box-shadow: none;
+}
+.contact-modal-title,
+.modal-title {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
 

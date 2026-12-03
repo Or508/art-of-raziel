@@ -92,7 +92,7 @@
 
 .status-filter:focus {
   border-color: var(--gold-primary);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 .contact-requests-table-wrapper {
@@ -147,15 +147,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgba(0, 212, 255, 0.9);
+  color: var(--line);
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .contact-email:hover,
 .contact-phone:hover {
-  color: #00d4ff;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+  color: var(--gold);
+  text-shadow: none;
 }
 
 .meeting-type-badge,
@@ -164,8 +164,8 @@
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.85rem;
-  background: rgba(0, 212, 255, 0.15);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: var(--line);
+  border: 1px solid var(--line);
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -185,9 +185,9 @@
 }
 
 .status-in-progress {
-  background: rgba(0, 212, 255, 0.2);
-  border: 1px solid rgba(0, 212, 255, 0.5);
-  color: #00d4ff;
+  background: var(--line);
+  border: 1px solid var(--line);
+  color: var(--gold);
 }
 
 .status-resolved {
@@ -216,22 +216,22 @@
 .action-btn:hover {
   opacity: 1;
   transform: scale(1.1);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+  box-shadow: none;
 }
 
 .action-pending:hover {
   border-color: #ffc107;
-  box-shadow: 0 0 12px rgba(255, 193, 7, 0.4);
+  box-shadow: none;
 }
 
 .action-progress:hover {
-  border-color: #00d4ff;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  border-color: var(--gold);
+  box-shadow: none;
 }
 
 .action-resolved:hover {
   border-color: #4caf50;
-  box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
+  box-shadow: none;
 }
 
 .sort-btn {
@@ -251,7 +251,7 @@
 
 .sort-btn:hover {
   color: #ffffff;
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  text-shadow: none;
 }
 
 .empty-state {
@@ -300,3 +300,32 @@
     padding: 8px 6px;
   }
 }
+
+
+/* brief 004 tokens */
+
+
+
+.orders-table-container,
+.contact-requests-table-container,
+.products-table-container,
+.products-management,
+.order-details-modal,
+.table-wrapper {
+  max-width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.table-wrapper,
+.orders-table-container,
+.contact-requests-table-container,
+.products-table-container,
+.order-items-table {
+  overflow-x: auto;
+}
+.section-title,
+.modal-title {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+

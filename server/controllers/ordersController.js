@@ -2,14 +2,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { sendEmail } = require('../utils/sendEmail');
 
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+const { escapeHtml } = require('../utils/escapeHtml');
 
 async function notifyNewOrder(order) {
   if (!process.env.ADMIN_EMAIL) return;
@@ -73,7 +66,7 @@ function optionalUserId(req) {
   const token = req.headers.authorization?.split(' ')[1] || req.headers['x-auth-token'];
   if (!token || !process.env.JWT_SECRET) return null;
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
     if (decoded.role === 'user' && decoded.id) return decoded.id;
   } catch (error) {
     return null;

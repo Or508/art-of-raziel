@@ -15,6 +15,9 @@ const options = {
     // Hosted MySQL reached over a public address usually requires TLS.
     ssl: env.DB_SSL === 'true' ? { rejectUnauthorized: env.DB_SSL_INSECURE !== 'true' } : undefined,
     charset: 'utf8mb4',
+    // DECIMAL columns (prices, totals) come back as numbers, not "250.00" strings.
+    // Prices here are far below the range where a double loses cents.
+    decimalNumbers: true,
 };
 
 module.exports = options;

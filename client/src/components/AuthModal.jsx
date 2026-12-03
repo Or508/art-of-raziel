@@ -119,12 +119,15 @@ const AuthModal = ({ isOpen, onClose, onSuccess, language }) => {
           <input
             type="password"
             name="password"
-            placeholder={language === 'he' ? 'סיסמה' : 'Password'}
+            placeholder={isLogin
+              ? (language === 'he' ? 'סיסמה' : 'Password')
+              : (language === 'he' ? 'סיסמה (לפחות 8 תווים)' : 'Password (at least 8 characters)')}
             value={formData.password}
             onChange={handleChange}
             className="auth-input"
             required
-            minLength={6}
+            minLength={isLogin ? undefined : 8}
+            autoComplete={isLogin ? 'current-password' : 'new-password'}
           />
 
           {error && <div className="auth-error">{error}</div>}

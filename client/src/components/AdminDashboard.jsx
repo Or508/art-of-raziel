@@ -18,7 +18,7 @@ const ContactRequestsTable = lazy(() => import('./ContactRequestsTable'));
 const CustomersTable = lazy(() => import('./CustomersTable'));
 const MeetingsTable = lazy(() => import('./MeetingsTable'));
 
-const AdminDashboard = ({ onBack, language, products = [] }) => {
+const AdminDashboard = ({ onBack, language, products = [], refreshProducts }) => {
   const [activeTab, setActiveTab] = useState('orders');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -99,7 +99,7 @@ const AdminDashboard = ({ onBack, language, products = [] }) => {
         {activeTab === 'products' && (
           <div className="dashboard-content">
             <Suspense fallback={<div className="loading-placeholder">{language === 'he' ? 'טוען ניהול מוצרים...' : 'Loading products management...'}</div>}>
-              <ProductsManagement language={language} products={products} />
+              <ProductsManagement language={language} products={products} refreshProducts={refreshProducts} />
             </Suspense>
           </div>
         )}
