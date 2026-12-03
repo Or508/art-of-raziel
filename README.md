@@ -1,6 +1,16 @@
 # Art of Raziel
 
+Live site: [https://raziel.oryosef.dev](https://raziel.oryosef.dev)
+
 Bilingual storefront for sacred art and handcrafted Judaica by master artist Raziel. Customers browse the catalog in Hebrew or English, book a meeting, and check out. Staff manage stock, orders, and meeting requests from the same site.
+
+```text
+Browser  →  raziel.oryosef.dev  →  Express (API + built React)
+                                      ↓
+                                   MySQL on Railway's private network
+                                      ↓
+                            Gmail, only when EMAIL_USER and EMAIL_PASS are set
+```
 
 ## Features
 
@@ -166,7 +176,8 @@ npm run build --prefix client
 - **Rate limits.** Auth routes allow 10 requests per 15 minutes. Contact submissions allow 8 per 15 minutes. Other writes allow 60 per 15 minutes.
 - **Errors.** A server failure returns a fixed message. SQL text is written to the server log, not to the client.
 - **Orders.** Creating an order is one transaction: the product row is locked, stock is checked, and the order plus its lines are inserted together.
-- **No payment on the site.** An order is a request: it is saved as `Pending` in USD, priced from the catalog on the server (the browser cannot set prices, totals, or status), and `ADMIN_EMAIL` gets an email. Raziel arranges payment and shipping with the customer on WhatsApp. Email and Google Sheets are optional and are skipped when their variables are empty.
+- **No payment on the site.** An order is a request: it is saved as `Pending` in USD, priced from the catalog on the server (the browser cannot set prices, totals, or status), and `ADMIN_EMAIL` gets an email. Raziel arranges payment and shipping with the customer on WhatsApp. Email and Google Sheets are optional and are skipped when their variables are empty. On Railway, set `EMAIL_USER` to the Gmail address, `EMAIL_PASS` to a Gmail app password, and `ADMIN_EMAIL` to the inbox that should receive orders. The code already sends the message. Empty variables mean the order is saved and no mail goes out.
+- **Security headers.** Every response sends `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, and a Content-Security-Policy that allows this site and Google Fonts.
 
 ## Deploy
 

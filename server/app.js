@@ -24,6 +24,31 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 // Behind a host's proxy (Render, Railway), so rate limits see the real client IP
 // and req.protocol is https.
 app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+// Same headers as the salon site. No extra package: Helmet is not installed
+// on the deployed service. Styles stay allowed inline because the storefront sets them.
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader(
+        'Content-Security-Policy',
+        [
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com data:",
+            "img-src 'self' data: blob:",
+            "connect-src 'self'",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "object-src 'none'",
+        ].join('; '),
+    );
+    next();
+});
 
 app.use(cors((req, callback) => {
     const origin = req.get('origin');
@@ -144,4 +169,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
     console.log(`🚀 שרת רץ בכתובת: http://localhost:${PORT}`);
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS || !process.env.ADMIN_EMAIL) {
+        console.warn('Orders are saved, but order email is off until EMAIL_USER, EMAIL_PASS, and ADMIN_EMAIL are set.');
+    }
 });
