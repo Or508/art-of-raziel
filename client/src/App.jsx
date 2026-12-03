@@ -14,8 +14,7 @@ import ThankYouPage from './components/ThankYouPage';
 import WhatsAppButton from './components/WhatsAppButton';
 import LegalPage from './components/LegalPage';
 import SiteFooter from './components/SiteFooter';
-import { formatStorePrice } from './utils/price';
-import { askWhatsAppUrl } from './utils/whatsapp';
+import { askWhatsAppUrl, selectionWhatsAppUrl } from './utils/whatsapp';
 import { availableStock, stockLimitMessage } from './utils/stock';
 import { apiUrl } from './utils/api';
 import { catalogGroupFor, normalizeProductFromDB, productVisuals } from './utils/catalogProduct';
@@ -405,8 +404,6 @@ function App() {
 
   // Removed - now handled in ProductCatalog component for better code splitting
 
-  const getPriceDisplay = (price) => formatStorePrice(price, language);
-
   // Cart management functions
   const cartItemId = (product) => (
     product._id || product.id || `${product.name || product.nameHe || product.nameEn}_${product.price}`
@@ -563,14 +560,6 @@ function App() {
     setAdmin(null);
   };
 
-  // Calculate cart totals
-  const cartTotal = useMemo(() => {
-    return cart.reduce((sum, item) => {
-      const itemPrice = item.product.price || 0;
-      return sum + (itemPrice * item.quantity);
-    }, 0);
-  }, [cart]);
-
   const cartItemCount = useMemo(() => {
     return cart.reduce((sum, item) => sum + item.quantity, 0);
   }, [cart]);
@@ -650,6 +639,23 @@ function App() {
                 </button>
               </div>
             )}
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={language === 'he' ? 'הרשימה' : 'Your list'}
+              onClick={() => {
+                setMenuOpen(false);
+                setShowCart((open) => !open);
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 7h15l-1.6 9H8z" />
+                <path d="M6 7L5 4H2" />
+                <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
+            </button>
             <button
               type="button"
               className="icon-btn nav-burger"
@@ -802,20 +808,19 @@ function App() {
         <div className="cart-overlay" onClick={() => setShowCart(false)}>
           <div className="cart-sidebar" onClick={(e) => e.stopPropagation()} dir={language === 'he' ? 'rtl' : 'ltr'}>
             <div className="cart-header">
-              <h2>{language === 'he' ? 'סל קניות' : 'Shopping Cart'}</h2>
+              <h2>{language === 'he' ? 'הרשימה' : 'Your list'}</h2>
               <button className="cart-close" onClick={() => setShowCart(false)}>×</button>
             </div>
             
             <div className="cart-items">
               {cart.length === 0 ? (
-                <p className="cart-empty">{language === 'he' ? 'הסל ריק' : 'Your cart is empty'}</p>
+                <p className="cart-empty">{language === 'he' ? 'הרשימה ריקה' : 'The list is empty'}</p>
               ) : (
                 cart.map((item) => {
                   const productId = item.product._id || item.product.id || `${item.product.name}_${item.product.price}`;
                   const imageSrc = item.product.image || item.product.image_url || null;
                   const productName = item.product.name || (language === 'he' ? item.product.nameHe : item.product.nameEn) || 'Product';
-                  const productPrice = item.product.price || 0;
-                  
+
                   return (
                     <div key={productId} className="cart-item">
                       {imageSrc ? (
@@ -827,10 +832,6 @@ function App() {
                       )}
                       <div className="cart-item-details">
                         <h4>{productName}</h4>
-                        <div className="cart-item-price">{getPriceDisplay(productPrice)}</div>
-                        <div className="cart-item-subtotal">
-                          {language === 'he' ? 'סה"כ פריט:' : 'Item Total:'} {getPriceDisplay(productPrice * item.quantity)}
-                        </div>
                         <div className="cart-item-controls">
                           <button 
                             className="cart-quantity-btn"
@@ -866,10 +867,6 @@ function App() {
 
             {cart.length > 0 && (
               <div className="cart-footer">
-                <div className="cart-total">
-                  <span className="cart-total-label">{language === 'he' ? 'סה"כ:' : 'Total:'}</span>
-                  <span className="cart-total-price">{getPriceDisplay(cartTotal)}</span>
-                </div>
                 <div className="cart-item-count">
                   {language === 'he' 
                     ? `${cartItemCount} ${cartItemCount === 1 ? 'מוצר' : 'מוצרים'}`
@@ -886,16 +883,20 @@ function App() {
                     <span className="clear-btn-text">{language === 'he' ? 'נקה סל' : 'Clear Cart'}</span>
                     <span className="clear-btn-scan"></span>
                   </button>
-                  <button 
+                  <a
                     className="cart-checkout-btn"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setShowCart(false);
-                      setShowCheckout(true);
-                    }}
+                    href={selectionWhatsAppUrl(
+                      cart.map((item) => ({
+                        name: item.product.name || (language === 'he' ? item.product.nameHe : item.product.nameEn) || 'Product',
+                        quantity: item.quantity,
+                      })),
+                      language,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    {language === 'he' ? 'השלם הזמנה' : 'Checkout'}
-                  </button>
+                    {language === 'he' ? 'שליחת הרשימה לוואטסאפ' : 'Send the list on WhatsApp'}
+                  </a>
                 </div>
               </div>
             )}
@@ -908,7 +909,7 @@ function App() {
         <div className="cart-notification">
           <span className="cart-notification-icon">✓</span>
           <span className="cart-notification-text">
-            {language === 'he' ? 'המוצר נוסף לסל!' : 'Product added to cart!'}
+            {language === 'he' ? 'נוסף לרשימה' : 'Added to the list'}
           </span>
         </div>
       )}

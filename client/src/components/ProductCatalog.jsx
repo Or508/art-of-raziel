@@ -1,7 +1,5 @@
 import React, { useMemo } from 'react';
 import emblem from '../assets/emblem.svg';
-import { productInquiryUrl } from '../utils/whatsapp';
-
 const CHIPS = [
   { id: 'all', he: 'הכל', en: 'All' },
   { id: 'mezuzah', he: 'מזוזות', en: 'Mezuzahs' },
@@ -19,7 +17,7 @@ function productKey(product) {
   return product._id || product.id || `${product.name || product.nameHe || product.nameEn}_${product.price}`;
 }
 
-const ProductCatalog = ({ products, language, filter, onFilterChange }) => {
+const ProductCatalog = ({ products, language, addToCart, filter, onFilterChange }) => {
   const he = language === 'he';
 
   const uniqueProducts = useMemo(() => {
@@ -70,14 +68,14 @@ const ProductCatalog = ({ products, language, filter, onFilterChange }) => {
 
       <div className="product-grid">
         {shown.map((product, index) => (
-          <ProductCard key={productKey(product)} product={product} language={language} index={index} />
+          <ProductCard key={productKey(product)} product={product} language={language} addToCart={addToCart} index={index} />
         ))}
       </div>
     </section>
   );
 };
 
-const ProductCard = ({ product, language, index = 0 }) => {
+const ProductCard = ({ product, language, addToCart, index = 0 }) => {
   const he = language === 'he';
   const imageSrc = product.image || null;
   const title = product.name || '';
@@ -135,19 +133,13 @@ const ProductCard = ({ product, language, index = 0 }) => {
             <p className={stockBadge.className} role="status">{stockBadge.text}</p>
           )}
         </div>
-        <a
+        <button
           className="pill pill-outline product-add"
-          href={productInquiryUrl({ name: title }, language)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={
-            he
-              ? `וואטסאפ לרזיאל על ${title}, נפתח בכרטיסייה חדשה`
-              : `WhatsApp Raziel about ${title}, opens in a new tab`
-          }
+          type="button"
+          onClick={() => addToCart(product)}
         >
-          {he ? 'וואטסאפ לרזיאל' : 'WhatsApp Raziel'}
-        </a>
+          {he ? 'הוספה לרשימה' : 'Add to the list'}
+        </button>
       </div>
     </article>
   );

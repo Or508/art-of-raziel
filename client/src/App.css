@@ -829,6 +829,16 @@ a {
   color: var(--ground);
 }
 
+a.cart-checkout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+}
+}
+
 .cart-notification {
   position: fixed;
   inset-block-end: 86px;

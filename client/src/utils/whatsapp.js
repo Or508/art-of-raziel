@@ -85,6 +85,14 @@ export function askWhatsAppUrl(language = 'he') {
   return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
 }
 
+export function selectionWhatsAppUrl(items, language = 'he') {
+  const lines = (items || []).map((item) => `- ${item.name} × ${item.quantity}`);
+  const text = language === 'he'
+    ? ['שלום רזיאל, אשמח לשמוע על:', '', ...lines].join('\n')
+    : ['Hello Raziel, I would like to ask about:', '', ...lines].join('\n');
+  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
+}
+
 export function productInquiryUrl(product, language = 'he') {
   const title = product?.name || (language === 'he' ? 'יצירה' : 'a piece');
   const text = language === 'he'
