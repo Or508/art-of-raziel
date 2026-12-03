@@ -1,5 +1,9 @@
 # Status log (newest first)
 
+## 2026-12-04 — Claude (review of brief 006)
+- Live at 375×812 on `ee859fc`: the list panel opens below the site header, "הרשימה" and the `×` "סגירת הרשימה" are fully visible, Escape closes it. One piece reads "הרשימה, יצירה אחת". Brief 006 closed.
+- No open briefs. Left for the user, outside the code: Railway Hobby before about Dec 20, MySQL backups, remove a public MySQL TCP proxy if there is one, upload the `oryosef.dev` landing page.
+
 ## 2026-12-04 — Cursor (brief 006)
 - The list panel starts below the site header (78px, 68px under 768px), so "הרשימה" and the close button are not covered on a phone. The header list button stays clickable.
 - One piece is "הרשימה, יצירה אחת" and "Your list, 1 piece". Zero and more than one stay as written in the brief.
