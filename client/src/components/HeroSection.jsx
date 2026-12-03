@@ -1,7 +1,8 @@
 import React from 'react';
 import WingedEmblem from './WingedEmblem';
+import { askWhatsAppUrl } from '../utils/whatsapp';
 
-const HeroSection = ({ language, onViewCatalog, onBookMeeting }) => {
+const HeroSection = ({ language, onViewCatalog }) => {
   const he = language === 'he';
 
   return (
@@ -26,9 +27,9 @@ const HeroSection = ({ language, onViewCatalog, onBookMeeting }) => {
         <button type="button" className="pill pill-fill" onClick={onViewCatalog}>
           {he ? 'לצפייה בקטלוג' : 'View the catalog'}
         </button>
-        <button type="button" className="pill pill-outline" onClick={onBookMeeting}>
-          {he ? 'קביעת פגישה עם רזיאל' : 'Book a meeting with Raziel'}
-        </button>
+        <a className="pill pill-outline" href={askWhatsAppUrl(language)} target="_blank" rel="noopener noreferrer">
+          {he ? 'שאלה או פגישה בוואטסאפ' : 'A question or a meeting on WhatsApp'}
+        </a>
       </div>
       </div>
     </header>

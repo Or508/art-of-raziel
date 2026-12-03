@@ -1,12 +1,5 @@
 import React from 'react';
-import { getWhatsAppNumber } from '../utils/whatsapp';
-
-const CalendarIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="4" y="5" width="16" height="15" rx="2" />
-    <path d="M8 3.5v4M16 3.5v4M4 10h16" />
-  </svg>
-);
+import { askWhatsAppUrl } from '../utils/whatsapp';
 
 const ChatIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -14,25 +7,20 @@ const ChatIcon = () => (
   </svg>
 );
 
-const MeetingBand = ({ language, onBookMeeting }) => {
+const MeetingBand = ({ language }) => {
   const he = language === 'he';
-  const whatsappHref = `https://wa.me/${getWhatsAppNumber()}`;
 
   return (
     <section className="meeting-band">
       <div className="meeting-box">
-        <h2>{he ? 'רוצים יצירה אישית?' : 'Want a personal piece?'}</h2>
+        <h2>{he ? 'שאלה, או פגישה מראש' : 'A question, or a meeting ahead of time'}</h2>
         <p>
           {he
-            ? 'קבעו פגישה בזום או פנים אל פנים, או כתבו לרזיאל ישירות בוואטסאפ.'
-            : 'Book a Zoom or in-person meeting, or write to Raziel directly on WhatsApp.'}
+            ? 'כל שאלה מגיעה ישירות לרזיאל בוואטסאפ. אפשר גם לתאם שם פגישה מראש.'
+            : 'Every question goes straight to Raziel on WhatsApp. A meeting can be arranged there ahead of time.'}
         </p>
         <div className="meeting-actions">
-          <button type="button" className="pill pill-fill" onClick={onBookMeeting}>
-            <CalendarIcon />
-            {he ? 'קביעת פגישה' : 'Book a meeting'}
-          </button>
-          <a className="pill pill-outline" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <a className="pill pill-fill" href={askWhatsAppUrl(language)} target="_blank" rel="noopener noreferrer">
             <ChatIcon />
             {he ? 'וואטסאפ לרזיאל' : 'WhatsApp Raziel'}
           </a>

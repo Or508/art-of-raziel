@@ -78,6 +78,13 @@ function buildOrderMessage(order, language) {
   ].join('\n');
 }
 
+export function askWhatsAppUrl(language = 'he') {
+  const text = language === 'he'
+    ? 'שלום רזיאל, יש לי שאלה. אפשר גם לתאם פגישה מראש כאן בוואטסאפ.'
+    : 'Hello Raziel, I have a question. A meeting can also be arranged ahead of time here on WhatsApp.';
+  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
+}
+
 export function productInquiryUrl(product, language = 'he') {
   const title = product?.name || (language === 'he' ? 'יצירה' : 'a piece');
   const price = product?.priceLabel || '';

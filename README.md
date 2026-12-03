@@ -2,7 +2,7 @@
 
 Live site: [https://raziel.oryosef.dev](https://raziel.oryosef.dev)
 
-Bilingual storefront for sacred art and handcrafted Judaica by master artist Raziel. Customers browse the catalog in Hebrew or English, book a meeting, and check out. Staff manage stock, orders, and meeting requests from the same site.
+Bilingual storefront for sacred art and handcrafted Judaica by master artist Raziel. Customers browse the catalog in Hebrew or English. A question, a piece, or a meeting arranged ahead of time all go to Raziel on WhatsApp.
 
 ```text
 Browser  →  raziel.oryosef.dev  →  Express (API + built React)
@@ -17,7 +17,7 @@ Browser  →  raziel.oryosef.dev  →  Express (API + built React)
 - **Bilingual storefront.** Hebrew and English share one catalog. Prices are stored in USD and shown in shekels at a single rate when the language is Hebrew.
 - **Sacred Judaica catalog.** Mezuzahs, amulets, and seals, with images, descriptions, and live stock.
 - **Stock alerts.** Cards show Available, a low-stock warning at 5 units or fewer, a pre-order state, or a clear out-of-stock message. The cart and checkout refuse a quantity above the stock on hand.
-- **Contact and booking.** Visitors pick a date and time. Booked slots are blocked, and a duplicate booking is rejected.
+- **WhatsApp only.** A question, a piece from the catalog, or arranging a meeting ahead of time all open a WhatsApp chat with Raziel. There is no booking form and no checkout.
 - **No checkout.** A catalog piece opens WhatsApp to Raziel with the piece name and the price shown on the site. Nothing is saved as an order.
 - **Admin panel.** Sign in from **ADMIN LOGIN** on the storefront, then open the dashboard to review orders, update status, adjust stock, and manage meetings and contact requests.
 - **WhatsApp.** A floating button appears when `VITE_WHATSAPP_NUMBER` is set.

@@ -12,11 +12,11 @@ import ProductCatalog from './components/ProductCatalog';
 import emblemImg from './assets/emblem.svg';
 import CheckoutPage from './components/CheckoutPage';
 import ThankYouPage from './components/ThankYouPage';
-import ContactModal from './components/ContactModal';
 import WhatsAppButton from './components/WhatsAppButton';
 import LegalPage from './components/LegalPage';
 import SiteFooter from './components/SiteFooter';
 import { formatStorePrice } from './utils/price';
+import { askWhatsAppUrl } from './utils/whatsapp';
 import { availableStock, stockLimitMessage } from './utils/stock';
 import { apiUrl } from './utils/api';
 import { catalogGroupFor, normalizeProductFromDB, productVisuals } from './utils/catalogProduct';
@@ -50,7 +50,6 @@ function App() {
   const [showDashboard, setShowDashboard] = useState(false); // Show admin dashboard
   const [showCheckout, setShowCheckout] = useState(false); // Show checkout page
   const [completedOrder, setCompletedOrder] = useState(null); // Completed order for thank you page
-  const [showContactModal, setShowContactModal] = useState(false); // Contact / booking modal
   const [legalKey, setLegalKey] = useState(() => LEGAL_ROUTES[window.location.hash] || null);
   const [catalogError, setCatalogError] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
@@ -125,11 +124,6 @@ function App() {
     setCompletedOrder(null);
     setShowCart(false);
     scrollToSection('about');
-  };
-
-  const openContact = () => {
-    setMenuOpen(false);
-    setShowContactModal(true);
   };
 
   // Mock data with categories - Ready for SQL database
@@ -634,9 +628,9 @@ function App() {
           </nav>
 
           <div className="nav-tools">
-            <button type="button" className="pill pill-outline nav-meeting" onClick={openContact}>
-              {language === 'he' ? 'קביעת פגישה' : 'Book a meeting'}
-            </button>
+            <a className="pill pill-outline nav-meeting" href={askWhatsAppUrl(language)} target="_blank" rel="noopener noreferrer">
+              {language === 'he' ? 'וואטסאפ' : 'WhatsApp'}
+            </a>
             <button
               type="button"
               className="icon-btn lang-toggle"
@@ -697,9 +691,9 @@ function App() {
           <button type="button" className="nav-link" onClick={handleGoAbout}>
             {language === 'he' ? 'על רזיאל' : 'About Raziel'}
           </button>
-          <button type="button" className="pill pill-outline" onClick={openContact}>
-            {language === 'he' ? 'קביעת פגישה' : 'Book a meeting'}
-          </button>
+          <a className="pill pill-outline" href={askWhatsAppUrl(language)} target="_blank" rel="noopener noreferrer">
+            {language === 'he' ? 'וואטסאפ' : 'WhatsApp'}
+          </a>
           <button
             type="button"
             className="icon-btn lang-toggle"
@@ -796,7 +790,6 @@ function App() {
                 <HeroSection
                   language={language}
                   onViewCatalog={() => handleGoCatalog('all')}
-                  onBookMeeting={openContact}
                 />
                 <TrustStrip language={language} />
                 {catalogError ? (
@@ -824,7 +817,7 @@ function App() {
                   />
                 )}
                 <AboutSection language={language} />
-                <MeetingBand language={language} onBookMeeting={openContact} />
+                <MeetingBand language={language} />
               </>
           )}
 
@@ -998,13 +991,6 @@ function App() {
         language={language}
       />
 
-      <ContactModal
-        isOpen={showContactModal}
-        onClose={() => setShowContactModal(false)}
-        user={user}
-        language={language}
-      />
-      
       {/* Global WhatsApp floating button */}
       <WhatsAppButton />
           <SiteFooter language={language} onAdmin={() => setShowAdminModal(true)} />
