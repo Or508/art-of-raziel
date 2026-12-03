@@ -50,6 +50,7 @@ body, .app-container { background: var(--ground); font-weight: 300; }
 .brand-mark { width: 76px; height: 46px; flex: 0 0 auto; display: flex; align-items: center; }
 .brand-mark .winged-emblem { width: 100%; height: auto; }
 @media (max-width: 768px) {
+  .cart-overlay { inset-block-start: 68px; }
   .site-header-inner { padding: 10px 16px; gap: 8px; }
   .bsd { font-size: 13px; flex: 0 0 auto; }
   .brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }

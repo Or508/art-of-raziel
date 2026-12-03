@@ -641,7 +641,7 @@ a {
 /* Cart */
 .cart-overlay {
   position: fixed;
-  inset: 0;
+  inset: 78px 0 0;
   background: rgba(8, 21, 40, 0.62);
   z-index: 50;
   display: flex;

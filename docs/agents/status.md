@@ -1,5 +1,16 @@
 # Status log (newest first)
 
+## 2026-12-04 — Cursor (brief 006)
+- The list panel starts below the site header (78px, 68px under 768px), so "הרשימה" and the close button are not covered on a phone. The header list button stays clickable.
+- One piece is "הרשימה, יצירה אחת" and "Your list, 1 piece". Zero and more than one stay as written in the brief.
+- `npm run lint --prefix client`: 0 errors, the same 2 hook warnings. `npm run build --prefix client` passed.
+
+## 2026-12-04 — Claude (review of brief 005, opened brief 006)
+- Read `1ab59aa`: the stray `}` is gone, list wording replaces cart, add buttons are named per piece, the list button has the count and `aria-expanded`, the close button and the WhatsApp link have names, the toast is a `role="status"` that stays in the page, Escape closes the list and returns focus. Checkout and thank-you are removed; admin orders untouched. Brief 005 closed.
+- Live at 375×812: "נוסף לרשימה" shows after adding a piece; the list opens and Escape closes it. Found: the panel's heading and `×` are hidden under the site header on a phone. The list button reads "הרשימה, 1 יצירות" for one piece.
+- Opened brief 006 for Cursor (panel under the header on a phone, singular count).
+- Berta, not this repo: berta.oryosef.dev shows Partial highlights at $100 on a fresh load.
+
 ## 2026-12-04 — Cursor (brief 005)
 - Removed the extra `}` in `App.css`, so "נוסף לרשימה" is visible. The status line stays in the page and only shows while the note is up.
 - Clear button and its confirm window now say list, not cart. The count reads "יצירה אחת" / "N יצירות" and "1 piece" / "N pieces".

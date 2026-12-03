@@ -623,10 +623,14 @@ function App() {
                 language === 'he'
                   ? cartItemCount === 0
                     ? 'הרשימה, ריקה'
-                    : `הרשימה, ${cartItemCount} יצירות`
+                    : cartItemCount === 1
+                      ? 'הרשימה, יצירה אחת'
+                      : `הרשימה, ${cartItemCount} יצירות`
                   : cartItemCount === 0
                     ? 'Your list, empty'
-                    : `Your list, ${cartItemCount} pieces`
+                    : cartItemCount === 1
+                      ? 'Your list, 1 piece'
+                      : `Your list, ${cartItemCount} pieces`
               }
               onClick={() => {
                 setMenuOpen(false);
