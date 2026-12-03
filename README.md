@@ -18,7 +18,7 @@ Browser  →  raziel.oryosef.dev  →  Express (API + built React)
 - **Sacred Judaica catalog.** Mezuzahs, amulets, and seals, with images, descriptions, and live stock.
 - **Stock alerts.** Cards show Available, a low-stock warning at 5 units or fewer, a pre-order state, or a clear out-of-stock message. The cart and checkout refuse a quantity above the stock on hand.
 - **Contact and booking.** Visitors pick a date and time. Booked slots are blocked, and a duplicate booking is rejected.
-- **Checkout and orders.** Customer details, shipping, and cart lines are saved in MySQL. Stock is reduced in the same transaction. Card charging is still a mock approval, ready to be replaced with a real gateway.
+- **No checkout.** A catalog piece opens WhatsApp to Raziel with the piece name and the price shown on the site. Nothing is saved as an order.
 - **Admin panel.** Sign in from **ADMIN LOGIN** on the storefront, then open the dashboard to review orders, update status, adjust stock, and manage meetings and contact requests.
 - **WhatsApp.** A floating button appears when `VITE_WHATSAPP_NUMBER` is set.
 

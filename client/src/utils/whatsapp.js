@@ -78,6 +78,15 @@ function buildOrderMessage(order, language) {
   ].join('\n');
 }
 
+export function productInquiryUrl(product, language = 'he') {
+  const title = product?.name || (language === 'he' ? 'יצירה' : 'a piece');
+  const price = product?.priceLabel || '';
+  const text = language === 'he'
+    ? `שלום רזיאל, אשמח לשמוע על "${title}"${price ? ` (${price})` : ''}.`
+    : `Hello Raziel, I would like to ask about "${title}"${price ? ` (${price})` : ''}.`;
+  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
+}
+
 export function buildOrderWhatsAppUrl(order, language = 'en') {
   const text = buildOrderMessage(order, language);
   return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;

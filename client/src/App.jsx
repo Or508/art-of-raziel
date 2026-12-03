@@ -666,23 +666,6 @@ function App() {
             )}
             <button
               type="button"
-              className="icon-btn"
-              aria-label={language === 'he' ? 'סל קניות' : 'Shopping cart'}
-              onClick={() => {
-                setMenuOpen(false);
-                setShowCart((open) => !open);
-              }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 7h15l-1.6 9H8z" />
-                <path d="M6 7L5 4H2" />
-                <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none" />
-                <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none" />
-              </svg>
-              {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
-            </button>
-            <button
-              type="button"
               className="icon-btn nav-burger"
               aria-expanded={menuOpen}
               aria-label={language === 'he' ? 'תפריט' : 'Menu'}
@@ -792,7 +775,7 @@ function App() {
               }}
             />
           )}
-          {showCheckout && !completedOrder && (
+          {false && showCheckout && !completedOrder && (
             <div hidden={Boolean(legalKey)}>
               <CheckoutPage
                 cart={cart}

@@ -414,12 +414,30 @@ a {
 }
 
 .product-media {
+  position: relative;
   aspect-ratio: 4 / 5;
   background: var(--ground-deep);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.illustration-label {
+  font-family: Heebo, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text);
+  background: rgba(10, 26, 48, 0.8);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.product-media .illustration-label {
+  position: absolute;
+  inset-inline-start: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
 }
 
 .product-media img {
@@ -502,9 +520,14 @@ a {
 }
 
 .product-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 46px;
   margin-top: 8px;
+  box-sizing: border-box;
+  text-decoration: none;
 }
 
 .catalog-status {

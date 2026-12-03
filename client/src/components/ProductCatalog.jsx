@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import emblem from '../assets/emblem.svg';
 import { formatStorePrice } from '../utils/price';
+import { productInquiryUrl } from '../utils/whatsapp';
 
 const CHIPS = [
   { id: 'all', he: 'הכל', en: 'All' },
@@ -19,7 +20,7 @@ function productKey(product) {
   return product._id || product.id || `${product.name || product.nameHe || product.nameEn}_${product.price}`;
 }
 
-const ProductCatalog = ({ products, language, addToCart, filter, onFilterChange }) => {
+const ProductCatalog = ({ products, language, filter, onFilterChange }) => {
   const he = language === 'he';
 
   const uniqueProducts = useMemo(() => {
@@ -70,14 +71,14 @@ const ProductCatalog = ({ products, language, addToCart, filter, onFilterChange 
 
       <div className="product-grid">
         {shown.map((product, index) => (
-          <ProductCard key={productKey(product)} product={product} language={language} addToCart={addToCart} index={index} />
+          <ProductCard key={productKey(product)} product={product} language={language} index={index} />
         ))}
       </div>
     </section>
   );
 };
 
-const ProductCard = ({ product, language, addToCart, index = 0 }) => {
+const ProductCard = ({ product, language, index = 0 }) => {
   const he = language === 'he';
   const imageSrc = product.image || null;
   const title = product.name || '';
@@ -112,16 +113,7 @@ const ProductCard = ({ product, language, addToCart, index = 0 }) => {
                 : 'Temporarily Out of Stock - Contact on WhatsApp for availability',
             };
 
-  const isInStock = stock > 0;
-  const canPreorder = !isInStock && allowPreorder;
-  const isUnavailable = !isInStock && !allowPreorder;
   const group = GROUP_LABEL[product.catalogGroup];
-
-  const handleAddToCart = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    addToCart(product);
-  };
 
   return (
     <article className="product-card">
@@ -145,37 +137,17 @@ const ProductCard = ({ product, language, addToCart, index = 0 }) => {
             <p className={stockBadge.className} role="status">{stockBadge.text}</p>
           )}
         </div>
-        <button
+        <a
           className="pill pill-outline product-add"
-          onClick={isUnavailable ? undefined : handleAddToCart}
-          type="button"
-          disabled={isUnavailable}
-          aria-label={
-            he
-              ? isInStock
-                ? 'הוספה לסל'
-                : canPreorder
-                  ? 'הזמנה עתידית'
-                  : 'כרגע המוצר לא זמין'
-              : isInStock
-                ? 'Add to cart'
-                : canPreorder
-                  ? 'Future Order'
-                  : 'Currently Unavailable'
-          }
+          href={productInquiryUrl(
+            { name: title, priceLabel: formatStorePrice(product.price, language) },
+            language,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          {he
-            ? isInStock
-              ? 'הוספה לסל'
-              : canPreorder
-                ? 'הזמנה עתידית'
-                : 'כרגע המוצר לא זמין'
-            : isInStock
-              ? 'Add to cart'
-              : canPreorder
-                ? 'Future Order'
-                : 'Currently Unavailable'}
-        </button>
+          {he ? 'וואטסאפ לרזיאל' : 'WhatsApp Raziel'}
+        </a>
       </div>
     </article>
   );
