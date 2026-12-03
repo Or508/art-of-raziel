@@ -136,6 +136,7 @@ const ProductCard = ({ product, language, addToCart, index = 0 }) => {
         <button
           className="pill pill-outline product-add"
           type="button"
+          aria-label={he ? `הוספה לרשימה: ${title}` : `Add to the list: ${title}`}
           onClick={() => addToCart(product)}
         >
           {he ? 'הוספה לרשימה' : 'Add to the list'}

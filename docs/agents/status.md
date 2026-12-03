@@ -1,5 +1,19 @@
 # Status log (newest first)
 
+## 2026-12-04 — Cursor (brief 005)
+- Removed the extra `}` in `App.css`, so "נוסף לרשימה" is visible. The status line stays in the page and only shows while the note is up.
+- Clear button and its confirm window now say list, not cart. The count reads "יצירה אחת" / "N יצירות" and "1 piece" / "N pieces".
+- The header button names the count and whether the list is open. Each add button names its piece. The close button and the WhatsApp link say what they do. Opening the list focuses its heading. Escape closes it and returns focus to the header button. Plus, minus, and remove are at least 44px.
+- The header icon is a list, not a cart. Checkout and the thank-you page are gone from the storefront. Admin orders were not touched.
+- Out of stock no longer blocks the list. Answered in the brief: a customer can ask about a piece even when none are in stock.
+- `npm run lint --prefix client`: 0 errors, the same 2 hook warnings. `npm run build --prefix client` passed. Did not click through 375px in a browser.
+
+## 2026-12-04 — Claude (review of a83c26d and 5aa2566, opened brief 005)
+- Live check on raziel.oryosef.dev: no prices on the storefront; 14 "הוספה לרשימה" buttons; the header list button opens the list; "שליחת הרשימה לוואטסאפ" builds `שלום רזיאל, אשמח לשמוע על:` with one `- name × qty` line per piece (tested with two mezuzahs, not sent). `/health` ok.
+- Found: a stray `}` in `client/src/App.css` (line 840) drops the `.cart-notification` rule, so the "נוסף לרשימה" toast is in the DOM but not visible. Clear button and its modal still say "סל" / "cart". List button, add buttons, send link, and close button need accessible names.
+- Opened brief 005 for Cursor (fix the CSS, the list copy, and accessibility; optional: list icon and removing the unreachable checkout). Legal texts already match a US business after 5aa2566 (no Israel, no 5568).
+- Open question for the user in brief 005: may out-of-stock pieces go on the list?
+
 ## 2026-11-24 — Claude (review of brief 004, security pass)
 - Brief 004 reviewed: lint 0 errors (3 old warnings), build passes, no cyan left in `client/src`, admin screen uses `/api/admin/products`, PUT/POST, hide/show; English names from `title_en`. Cursor's test product "מוצר בדיקה" stays hidden in the local DB (not in the Railway seed).
 - Server security:

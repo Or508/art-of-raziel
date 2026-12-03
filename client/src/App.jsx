@@ -10,12 +10,10 @@ import AboutSection from './components/AboutSection';
 import MeetingBand from './components/MeetingBand';
 import ProductCatalog from './components/ProductCatalog';
 import emblemImg from './assets/emblem.svg';
-import ThankYouPage from './components/ThankYouPage';
 import WhatsAppButton from './components/WhatsAppButton';
 import LegalPage from './components/LegalPage';
 import SiteFooter from './components/SiteFooter';
 import { askWhatsAppUrl, selectionWhatsAppUrl } from './utils/whatsapp';
-import { availableStock, stockLimitMessage } from './utils/stock';
 import { apiUrl } from './utils/api';
 import { catalogGroupFor, normalizeProductFromDB, productVisuals } from './utils/catalogProduct';
 
@@ -37,7 +35,6 @@ function App() {
   const [cart, setCart] = useState([]); // Shopping cart: array of { product, quantity }
   const [showCart, setShowCart] = useState(false); // Toggle cart visibility
   const [cartNotification, setCartNotification] = useState(false); // Show notification when item added
-  const [stockAlerts, setStockAlerts] = useState({});
   const [showClearConfirm, setShowClearConfirm] = useState(false); // Show custom confirmation modal
   
   // Authentication state
@@ -46,12 +43,13 @@ function App() {
   const [showAuthModal, setShowAuthModal] = useState(false); // Show login/register modal
   const [showAdminModal, setShowAdminModal] = useState(false); // Show admin login modal
   const [showDashboard, setShowDashboard] = useState(false); // Show admin dashboard
-  const [showCheckout, setShowCheckout] = useState(false); // Show checkout page
-  const [completedOrder, setCompletedOrder] = useState(null); // Completed order for thank you page
   const [legalKey, setLegalKey] = useState(() => LEGAL_ROUTES[window.location.hash] || null);
   const [catalogError, setCatalogError] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const fetchProductsRef = useRef(() => {});
+  const listButtonRef = useRef(null);
+  const listHeadingRef = useRef(null);
+  const listWasOpen = useRef(false);
 
   useEffect(() => {
     const he = language === 'he';
@@ -73,6 +71,21 @@ function App() {
     }
   }, [legalKey]);
 
+  useEffect(() => {
+    if (showCart) listHeadingRef.current?.focus();
+    else if (listWasOpen.current) listButtonRef.current?.focus();
+    listWasOpen.current = showCart;
+  }, [showCart]);
+
+  useEffect(() => {
+    if (!showCart) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setShowCart(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showCart]);
+
   const clearLegalRoute = () => {
     if (LEGAL_ROUTES[window.location.hash]) {
       window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
@@ -85,8 +98,6 @@ function App() {
     clearLegalRoute();
     setMenuOpen(false);
     setShowDashboard(false);
-    setShowCheckout(false);
-    setCompletedOrder(null);
     setShowCart(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -107,8 +118,6 @@ function App() {
     clearLegalRoute();
     setMenuOpen(false);
     setShowDashboard(false);
-    setShowCheckout(false);
-    setCompletedOrder(null);
     setShowCart(false);
     setCatalogFilter(filter);
     scrollToSection('products');
@@ -118,8 +127,6 @@ function App() {
     clearLegalRoute();
     setMenuOpen(false);
     setShowDashboard(false);
-    setShowCheckout(false);
-    setCompletedOrder(null);
     setShowCart(false);
     scrollToSection('about');
   };
@@ -409,20 +416,6 @@ function App() {
     product._id || product.id || `${product.name || product.nameHe || product.nameEn}_${product.price}`
   );
 
-  const markStockLimit = (productId, stock) => {
-    setStockAlerts((prev) => ({ ...prev, [productId]: stock }));
-    setShowCart(true);
-  };
-
-  const clearStockLimit = (productId) => {
-    setStockAlerts((prev) => {
-      if (prev[productId] == null) return prev;
-      const next = { ...prev };
-      delete next[productId];
-      return next;
-    });
-  };
-
   const addToCart = (product) => {
     const productId = cartItemId(product);
     const productToAdd = {
@@ -437,15 +430,6 @@ function App() {
       image_url: product.image_url || product.image || null
     };
 
-    const existingItem = cart.find((item) => cartItemId(item.product) === productId);
-    const limit = availableStock(productToAdd);
-    const nextQuantity = existingItem ? existingItem.quantity + 1 : 1;
-    if (limit !== null && nextQuantity > limit) {
-      markStockLimit(productId, limit);
-      return;
-    }
-
-    clearStockLimit(productId);
     setCart((prevCart) => {
       const existing = prevCart.find((item) => cartItemId(item.product) === productId);
       if (existing) {
@@ -465,7 +449,6 @@ function App() {
   };
 
   const removeFromCart = (productId) => {
-    clearStockLimit(productId);
     setCart(prevCart => prevCart.filter(item => {
       const itemId = item.product._id || item.product.id || `${item.product.name}_${item.product.price}`;
       return itemId !== productId;
@@ -474,17 +457,9 @@ function App() {
 
   const updateQuantity = (productId, newQuantity) => {
     if (newQuantity <= 0) {
-      clearStockLimit(productId);
       removeFromCart(productId);
       return;
     }
-    const current = cart.find((item) => cartItemId(item.product) === productId);
-    const limit = current ? availableStock(current.product) : null;
-    if (limit !== null && newQuantity > limit) {
-      markStockLimit(productId, limit);
-      return;
-    }
-    clearStockLimit(productId);
     setCart(prevCart =>
       prevCart.map(item => {
         const itemId = cartItemId(item.product);
@@ -642,17 +617,27 @@ function App() {
             <button
               type="button"
               className="icon-btn"
-              aria-label={language === 'he' ? 'הרשימה' : 'Your list'}
+              ref={listButtonRef}
+              aria-expanded={showCart}
+              aria-label={
+                language === 'he'
+                  ? cartItemCount === 0
+                    ? 'הרשימה, ריקה'
+                    : `הרשימה, ${cartItemCount} יצירות`
+                  : cartItemCount === 0
+                    ? 'Your list, empty'
+                    : `Your list, ${cartItemCount} pieces`
+              }
               onClick={() => {
                 setMenuOpen(false);
                 setShowCart((open) => !open);
               }}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 7h15l-1.6 9H8z" />
-                <path d="M6 7L5 4H2" />
-                <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none" />
-                <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none" />
+                <path d="M8 7h12M8 12h12M8 17h12" />
+                <circle cx="4.5" cy="7" r="1" fill="currentColor" stroke="none" />
+                <circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none" />
+                <circle cx="4.5" cy="17" r="1" fill="currentColor" stroke="none" />
               </svg>
               {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
             </button>
@@ -756,18 +741,7 @@ function App() {
               onClose={clearLegalRoute}
             />
           )}
-          {!legalKey && completedOrder && (
-            <ThankYouPage
-              order={completedOrder}
-              language={language}
-              onBackToShop={() => {
-                setCompletedOrder(null);
-                setShowCheckout(false);
-                setCatalogFilter('all');
-              }}
-            />
-          )}
-          {!legalKey && !completedOrder && !showCheckout && (
+          {!legalKey && (
               <>
                 <HeroSection
                   language={language}
@@ -808,8 +782,8 @@ function App() {
         <div className="cart-overlay" onClick={() => setShowCart(false)}>
           <div className="cart-sidebar" onClick={(e) => e.stopPropagation()} dir={language === 'he' ? 'rtl' : 'ltr'}>
             <div className="cart-header">
-              <h2>{language === 'he' ? 'הרשימה' : 'Your list'}</h2>
-              <button className="cart-close" onClick={() => setShowCart(false)}>×</button>
+              <h2 tabIndex={-1} ref={listHeadingRef}>{language === 'he' ? 'הרשימה' : 'Your list'}</h2>
+              <button className="cart-close" type="button" aria-label={language === 'he' ? 'סגירת הרשימה' : 'Close the list'} onClick={() => setShowCart(false)}>×</button>
             </div>
             
             <div className="cart-items">
@@ -853,11 +827,6 @@ function App() {
                             {language === 'he' ? 'הסר' : 'Remove'}
                           </button>
                         </div>
-                        {stockAlerts[productId] != null && (
-                          <p className="cart-stock-alert" role="alert">
-                            {stockLimitMessage(stockAlerts[productId], language)}
-                          </p>
-                        )}
                       </div>
                     </div>
                   );
@@ -868,19 +837,21 @@ function App() {
             {cart.length > 0 && (
               <div className="cart-footer">
                 <div className="cart-item-count">
-                  {language === 'he' 
-                    ? `${cartItemCount} ${cartItemCount === 1 ? 'מוצר' : 'מוצרים'}`
-                    : `${cartItemCount} ${cartItemCount === 1 ? 'item' : 'items'}`
-                  }
+                  {language === 'he'
+                    ? cartItemCount === 1
+                      ? 'יצירה אחת'
+                      : `${cartItemCount} יצירות`
+                    : cartItemCount === 1
+                      ? '1 piece'
+                      : `${cartItemCount} pieces`}
                 </div>
                 <div className="cart-footer-buttons">
                   <button 
                     className="cart-clear-btn"
                     onClick={clearCart}
-                    title={language === 'he' ? 'נקה את כל הסל' : 'Clear all items'}
                   >
                     <span className="clear-btn-icon">⚡</span>
-                    <span className="clear-btn-text">{language === 'he' ? 'נקה סל' : 'Clear Cart'}</span>
+                    <span className="clear-btn-text">{language === 'he' ? 'ניקוי הרשימה' : 'Clear the list'}</span>
                     <span className="clear-btn-scan"></span>
                   </button>
                   <a
@@ -896,6 +867,9 @@ function App() {
                     rel="noopener noreferrer"
                   >
                     {language === 'he' ? 'שליחת הרשימה לוואטסאפ' : 'Send the list on WhatsApp'}
+                    <span className="visually-hidden">
+                      {language === 'he' ? ', נפתח בכרטיסייה חדשה' : ', opens in a new tab'}
+                    </span>
                   </a>
                 </div>
               </div>
@@ -905,14 +879,9 @@ function App() {
       )}
 
       {/* Cart Notification Toast */}
-      {cartNotification && (
-        <div className="cart-notification">
-          <span className="cart-notification-icon">✓</span>
-          <span className="cart-notification-text">
-            {language === 'he' ? 'נוסף לרשימה' : 'Added to the list'}
-          </span>
-        </div>
-      )}
+      <div className={`cart-notification${cartNotification ? ' is-shown' : ''}`} role="status">
+        {cartNotification ? (language === 'he' ? 'נוסף לרשימה' : 'Added to the list') : ''}
+      </div>
 
       {/* Custom Clear Cart Confirmation Modal */}
       {showClearConfirm && (
@@ -921,14 +890,14 @@ function App() {
             <div className="modal-header">
               <div className="modal-icon-tech">⚠</div>
               <h3 className="modal-title">
-                {language === 'he' ? 'אישור ניקוי סל' : 'Clear Cart Confirmation'}
+                {language === 'he' ? 'לנקות את הרשימה?' : 'Clear the list?'}
               </h3>
             </div>
             <div className="modal-content">
               <p className="modal-message">
-                {language === 'he' 
-                  ? 'האם אתה בטוח שברצונך להסיר את כל המוצרים מהסל?' 
-                  : 'Are you sure you want to remove all items from the cart?'}
+                {language === 'he'
+                  ? 'כל היצירות יוסרו מהרשימה.'
+                  : 'Every piece will be removed from the list.'}
               </p>
               <div className="modal-scan-line"></div>
             </div>

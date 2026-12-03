@@ -767,7 +767,8 @@ a {
 
 .cart-quantity-btn,
 .cart-remove-btn {
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 999px;
   border: 1px solid var(--line-neutral);
   background: transparent;
@@ -837,9 +838,20 @@ a.cart-checkout-btn {
   text-align: center;
   text-decoration: none;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.cart-notification {
+.cart-notification.is-shown {
   position: fixed;
   inset-block-end: 86px;
   inset-inline-start: 18px;
